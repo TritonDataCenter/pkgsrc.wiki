@@ -74,6 +74,9 @@ enabled in our binary packages.
   + Default package versions have been bumped for PHP (7.1, previous 5.6),
     Ruby (2.4 previous 2.3), and Emacs (26, previous 25).
 
+  + NPM (the nodejs package manager) has been split from being bundled with
+    the main nodejs packages into its own lang/npm package.
+
 - Commit stats since 2018Q1:
   + 181 packages added
   + 15 packages removed
