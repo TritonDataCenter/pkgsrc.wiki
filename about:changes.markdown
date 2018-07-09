@@ -43,6 +43,7 @@ enabled in our binary packages.
 
 - Notable new packages and updates (not all necessarily available as binary
   packages) include:
+  + Clang/LLVM 6.0.1
   + Emacs 26.1
   + Firefox 60.1.0 ESR, 61.0
   + GCC 8.1.0
