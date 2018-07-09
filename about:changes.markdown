@@ -31,6 +31,53 @@ While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
 
+<a name="pkgsrc-2018Q2"/>
+
+## Changes in pkgsrc-2018Q2
+
+- Number of binary packages available:
+  + x86\_64: 18,500+
+  + i386: 18,500+
+  + multiarch: 14,500+
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + Emacs 26.1
+  + Firefox 60.1.0 ESR, 61.0
+  + GCC 8.1.0
+  + Go 1.10.3
+  + Mate 1.20
+  + Mutt 1.10.0
+  + MySQL 5.7.22
+  + Nginx 1.13.12, 1.14.0
+  + NodeJS 6.1431, 8.11.3, 10.5.0
+  + OpenJDK8 1.8.172
+  + PHP 5.6.36, 7.0.30, 7.1.19, 7.2.7
+  + pkgin 0.11.4
+  + Postfix 3.3.1
+  + PostgreSQL 9.3.23, 9.4.18, 9.5.13, 9.6.9, 10.4
+  + PowerDNS 4.1.2
+  + Rust 1.27.0
+  + SQLite 3.24.0
+  + Xorg 1.20.0
+
+- Package removals include:
+  + NodeJS 4.8.7
+  + PostgreSQL 9.2.24
+
+- Infrastructure changes:
+  + pkgin has received a large number of changes to improve reliability and
+    performance, especially during upgrades.
+
+  + Default package versions have been bumped for PHP (7.1, previous 5.6),
+    Ruby (2.4 previous 2.3), and Emacs (26, previous 25).
+
+- Commit stats since 2018Q1:
+  + 181 packages added
+  + 15 packages removed
+  + 1,995 package updates (to 1,414 unique packages)
+  + 4,225 commits from 70 contributors
+
 <a name="pkgsrc-2018Q1"/>
 
 ## Changes in pkgsrc-2018Q1
