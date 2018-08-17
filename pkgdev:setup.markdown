@@ -284,5 +284,7 @@ run-sandbox osx-trunk-x86_64    # Create a 64-bit macOS sandbox
 run-sandbox linux-trunk-i386    # Create a 32-bit Linux sandbox
 ```
 
-Once you have successfully created a sandbox you can move onto any of the other
-package development documents.
+Once you have successfully created a sandbox you can move onto [building
+packages](/joyent/pkgsrc/wiki/pkgdev:building), or choose one of the other
+links in the "Package Development" section of the sidebar at the top of this
+page.
