@@ -46,27 +46,31 @@ enabled in our binary packages.
   packages) include:
   + Asterisk 15.4.1
   + BIND 9.11.4pl1, 9.12.2pl1
-  + Clang/LLVM 6.0.1
   + Firefox 62.0
   + GCC 8.2.0
   + Go 1.11
   + Lua 5.3.5
   + Many Libretro emulators
+  + Mutt 1.10.1
   + MySQL 5.7.23
   + Nextcloud 13.0.5
   + Node.js 10.11.0, 8.12.0, 6.14.4 / npm 6.4.1
+  + OpenJDK8 1.8.181 / OpenJDK7 1.7.141
   + ownCloud 10.0.9
   + Percona 5.6.41 / Cluster 5.7.22
   + Perl 5.28.0
   + PHP 7.2.10, 7.1.22, 7.0.32, 5.6.38
   + pkgin 0.11.6
   + PostgreSQL 10.5, 9.6.10, 9.5.14, 9.4.19, 9.3.24
+  + PowerDNS 4.1.4
   + Python 3.7.0, 3.6.6, 3.5.6, 3.4.9
   + Ruby on Rails 5.1.6
   + Rust 1.29.1
   + SQLite 3.25.1
+  + Unbound 1.8.0
   + vim 8.1.0390
   + Xen 4.11.0
+  + Xorg 1.20.1
 
 - Package removals include:
   + Asterisk 1.8
