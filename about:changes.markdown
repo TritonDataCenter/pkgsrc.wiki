@@ -87,7 +87,7 @@ enabled in our binary packages.
     also enabled.
   + Go packages are now versioned, allowing 1.9, 1.10, and 1.11 to be
     installed simultaneously.  The default has been bumped to 1.11.
-  + PHP pgsql packages now support multiple PHP versions simultaneously.
+  + PHP pgsql packages now support multiple PostgreSQL versions.
 
 - Commit stats since 2018Q2:
   + 161 packages added
