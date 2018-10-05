@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2018Q3">Changes in pkgsrc-2018Q3</a>
 1. <a href="#pkgsrc-2018Q2">Changes in pkgsrc-2018Q2</a>
 1. <a href="#pkgsrc-2018Q1">Changes in pkgsrc-2018Q1</a>
 1. <a href="#pkgsrc-2017Q4">Changes in pkgsrc-2017Q4</a>
@@ -31,6 +32,64 @@ try to summarise the most important changes in each quarterly release.
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2018Q3"/>
+
+## Changes in pkgsrc-2018Q3
+
+- Number of binary packages available:
+  + x86\_64: 19,500+
+  + i386: 19,500+
+  + multiarch: 14,500+
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + Asterisk 15.4.1
+  + BIND 9.11.4pl1, 9.12.2pl1
+  + Clang/LLVM 6.0.1
+  + Firefox 62.0
+  + GCC 8.2.0
+  + Go 1.11
+  + Lua 5.3.5
+  + Many Libretro emulators
+  + MySQL 5.7.23
+  + Nextcloud 13.0.5
+  + Node.js 10.11.0, 8.12.0, 6.14.4 / npm 6.4.1
+  + ownCloud 10.0.9
+  + Percona 5.6.41 / Cluster 5.7.22
+  + Perl 5.28.0
+  + PHP 7.2.10, 7.1.22, 7.0.32, 5.6.38
+  + pkgin 0.11.6
+  + PostgreSQL 10.5, 9.6.10, 9.5.14, 9.4.19, 9.3.24
+  + Python 3.7.0, 3.6.6, 3.5.6, 3.4.9
+  + Ruby on Rails 5.1.6
+  + Rust 1.29.1
+  + SQLite 3.25.1
+  + vim 8.1.0390
+  + Xen 4.11.0
+
+- Package removals include:
+  + Asterisk 1.8
+  + BIND 9.9.13pl1
+
+- Infrastructure changes:
+  + GCC 7.3.0 is now the default compiler, superceding GCC 4.9.  Our local
+    patches to 4.9 have been forward ported, and we have also brought in
+    illumos patches for -fclone-functions, -fstrict-calling-conventions,
+    and -msave-args.
+  + Spectre mitigation options have been enabled for all builds, specifically
+    -mindirect-branch=thunk-inline, -mfunction-return=thunk-inline, and
+    -mindirect-branch-register.  For the 64-bit package sets, -msave-args is
+    also enabled.
+  + Go packages are now versioned, allowing 1.9, 1.10, and 1.11 to be
+    installed simultaneously.  The default has been bumped to 1.11.
+  + PHP pgsql packages now support multiple PHP versions simultaneously.
+
+- Commit stats since 2018Q2:
+  + 161 packages added
+  + 25 packages removed
+  + 1,321 package updates (to 996 unique packages)
+  + 3,453 commits from 63 contributors
 
 <a name="pkgsrc-2018Q2"/>
 
