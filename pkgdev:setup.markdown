@@ -253,7 +253,24 @@ While for Linux you don't need to do anything and can use the default `trunk`.
 
 ## Fetch bootstrap and packages
 
-Darwin-specific for now.
+Again if you are using the SmartOS pkgbuild image you do not need to perform
+this step.  If setting things up manually however, you will need to fetch the
+bootstrap tarballs corresponding to the builds you are targetting.
+
+Each build requires two bootstraps, the target build as well as the tools build
+that is used to create it.  So, for example, if you want to create a
+2018Q4-x86\_64 sandbox you will need both the 2018Q4-tools and 2018Q4-x86\_64
+bootstrap kits.
+
+```console
+$ mkdir -p /data/packages/SmartOS/bootstrap-pbulk
+$ cd /data/packages/SmartOS/bootstrap-pbulk
+$ for bs in tools x86_64; do
+>   curl -O https://pkgsrc.joyent.com/packages/SmartOS/bootstrap-pbulk/bootstrap-2018Q4-${bs}.tar.gz
+> done
+```
+
+For Darwin trunk:
 
 ```console
 $ mkdir -p /data/packages/Darwin/bootstrap-pbulk
@@ -262,6 +279,11 @@ $ for bs in i386 pbulk32 pbulk64 x86_64; do
 >   curl -O https://pkgsrc.joyent.com/packages/Darwin/bootstrap-pbulk/bootstrap-trunk-${bs}.tar.gz
 > done
 ```
+
+If for whatever reason you want to create a tools sandbox, they are built using
+the x86\_64 bootstrap from the previous release.  Thus for a 2018Q4-tools
+sandbox you would require the 2018Q4-tools bootstrap as well as the
+2018Q3-x86\_64 bootstrap.
 
 <a name="create-sandbox"/>
 
