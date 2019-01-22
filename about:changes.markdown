@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2018Q4</a>
 1. <a href="#pkgsrc-2018Q3">Changes in pkgsrc-2018Q3</a>
 1. <a href="#pkgsrc-2018Q2">Changes in pkgsrc-2018Q2</a>
 1. <a href="#pkgsrc-2018Q1">Changes in pkgsrc-2018Q1</a>
@@ -32,6 +33,53 @@ try to summarise the most important changes in each quarterly release.
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2018Q4"/>
+
+## Changes in pkgsrc-2018Q4
+
+- Number of binary packages available:
+  + x86\_64: 20,000+
+  + i386: 19,500+
+  + multiarch: 14,500+
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + BIND 9.11.5pl1, 9.12.3pl1
+  + CHICKEN Scheme 5.0.0
+  + Firefox 60.4.0 / 64.0
+  + GCC 6.5.0
+  + IceWM 1.4.2
+  + LÖVE 0.7.2 / 0.8.0 / 0.9.0 / 0.10.2
+  + MesaLib 18.2.6
+  + Mutt 1.11.1
+  + MySQL 5.5.62 / 5.6.42 / 5.7.24
+  + Nextcloud 15.0.0
+  + Node.js 10.14.2
+  + OpenJDK 1.8.192
+  + PHP 5.6.39 / 7.0.33 / 7.1.26 / 7.2.13 / 7.3.0
+  + Perl 5.28.1
+  + PostgreSQL 9.3.25 / 9.4.20 / 9.5.15 / 9.6.11 / 10.6 / 11.1
+  + PowerDNS 4.1.5
+  + Python 3.6.7 / 3.7.1
+  + Ruby on Rails 4.2.11 / 5.1.6.1
+  + Rust 1.31.1
+  + rc.d-boot
+  + SQLite 3.26.0
+  + Unbound 1.8.3
+  + Xorg 1.20.3
+
+- Infrastructure changes:
+  + All packages are now built with `-fno-aggressive-loop-optimizations` to
+    avoid optimisation bugs related to undefined behaviour in GCC 7.
+  + .eh\_frame unwinding changes added to GCC 7 have been reverted, fixing
+    various C++ exception failures.
+
+- Commit stats since 2018Q3:
+  + 150 packages added
+  + 13 packages removed
+  + 1,438 package updates (to 1061 unique packages)
+  + 4,665 commits from 75 contributors
 
 <a name="pkgsrc-2018Q3"/>
 
