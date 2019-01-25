@@ -47,7 +47,8 @@ enabled in our binary packages.
   packages) include:
   + BIND 9.11.5pl1, 9.12.3pl1
   + CHICKEN Scheme 5.0.0
-  + Firefox 60.4.0 / 64.0
+  + Clang/LLVM 7.0.1
+  + Firefox 60.4.0 / 64.0.2
   + GCC 6.5.0
   + IceWM 1.4.2
   + LÖVE 0.7.2 / 0.8.0 / 0.9.0 / 0.10.2
@@ -57,7 +58,7 @@ enabled in our binary packages.
   + Nextcloud 15.0.0
   + Node.js 10.14.2
   + OpenJDK 1.8.192
-  + PHP 5.6.39 / 7.0.33 / 7.1.26 / 7.2.13 / 7.3.0
+  + PHP 5.6.40 / 7.0.33 / 7.1.26 / 7.2.14 / 7.3.1
   + Perl 5.28.1
   + PostgreSQL 9.3.25 / 9.4.20 / 9.5.15 / 9.6.11 / 10.6 / 11.1
   + PowerDNS 4.1.5
