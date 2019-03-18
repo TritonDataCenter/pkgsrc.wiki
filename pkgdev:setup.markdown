@@ -32,14 +32,24 @@ For SmartOS users we provide a `pkgbuild` image.  This contains everything you
 need to get going quickly.
 
 Use the image version which matches the package set you want to build.  For
-example, to build packages for 18.3.x/2018Q3 images use the latest 18.3.x
+example, to build packages for 18.4.x/2018Q4 images use the latest 18.4.x
 pkgbuild image.
 
 ```console
 $ imgadm update
-$ imgadm avail | awk '/pkgbuild.*18.3/ {print}'
-d11a6444-c732-11e8-ad33-af7cfa11c61b pkgbuild 18.3.0 smartos zone-dataset 2018-10-03
-$ imgadm import d11a6444-c732-11e8-ad33-af7cfa11c61b
+$ imgadm avail | awk '/pkgbuild.*18.4/ {print}'
+51bc0e6a-1d8a-11e9-85da-6f79abb24866 pkgbuild 18.4.0 smartos zone-dataset 2019-01-21
+$ imgadm import 51bc0e6a-1d8a-11e9-85da-6f79abb24866
+```
+
+Alternatively if you wish to develop against trunk, it's recommended to use the
+latest trunk image which is available separately from
+https://pkgsrc.joyent.com/images/
+
+```console
+$ curl -O https://pkgsrc.joyent.com/images/pkgbuild-20190317.json
+$ curl -O https://pkgsrc.joyent.com/images/pkgbuild-20190317.zfs.gz
+$ imgadm install -m pkgbuild-20190317.json -f pkgbuild-20190317.zfs.gz
 ```
 
 Create a zone using the chosen image uuid, giving it plenty of RAM and quota if
@@ -48,8 +58,8 @@ you are planning to build large packages.  For example:
 ```json
 {
   "brand": "joyent",
-  "image_uuid": "d11a6444-c732-11e8-ad33-af7cfa11c61b",
-  "alias": "pkgbuild-16-4",
+  "image_uuid": "51bc0e6a-1d8a-11e9-85da-6f79abb24866",
+  "alias": "pkgbuild-18-4",
   "max_physical_memory": 8192,
   "quota": 16,
   "resolvers": [
@@ -298,9 +308,9 @@ directories under `/data/pkgbuild/conf`.
 Some examples:
 
 ```console
-run-sandbox 2017Q4-x86_64       # Create a 64-bit SmartOS sandbox for 17.4.x
-run-sandbox 2017Q4-i386         # Create a 32-bit SmartOS sandbox for 17.4.x
-run-sandbox 2018Q1-tools        # Create a GZ "tools" SmartOS sandbox for 18.1.x
+run-sandbox trunk-x86_64        # Create a 64-bit SmartOS sandbox for trunk
+run-sandbox 2018Q4-x86_64       # Create a 64-bit SmartOS sandbox for 18.4.x
+run-sandbox 2018Q4-tools        # Create a GZ "tools" SmartOS sandbox for 18.4.x
 run-sandbox osx-trunk-x86_64    # Create a 64-bit macOS sandbox
 run-sandbox linux-trunk-i386    # Create a 32-bit Linux sandbox
 ```
