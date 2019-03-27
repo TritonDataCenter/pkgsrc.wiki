@@ -268,15 +268,20 @@ this step.  If setting things up manually however, you will need to fetch the
 bootstrap tarballs corresponding to the builds you are targetting.
 
 Each build requires two bootstraps, the target build as well as the tools build
-that is used to create it.  So, for example, if you want to create a
-2018Q4-x86\_64 sandbox you will need both the 2018Q4-tools and 2018Q4-x86\_64
-bootstrap kits.
+that is used to create it.  For example:
 
 ```console
 $ mkdir -p /data/packages/SmartOS/bootstrap-pbulk
 $ cd /data/packages/SmartOS/bootstrap-pbulk
+
+: 2018Q4
 $ for bs in tools x86_64; do
 >   curl -O https://pkgsrc.joyent.com/packages/SmartOS/bootstrap-pbulk/bootstrap-2018Q4-${bs}.tar.gz
+> done
+
+: trunk
+$ for bs in tools x86_64; do
+>   curl -O https://pkgsrc.joyent.com/packages/SmartOS/bootstrap-pbulk/bootstrap-trunk-${bs}.tar.gz
 > done
 ```
 
@@ -293,7 +298,8 @@ $ for bs in i386 pbulk32 pbulk64 x86_64; do
 If for whatever reason you want to create a tools sandbox, they are built using
 the x86\_64 bootstrap from the previous release.  Thus for a 2018Q4-tools
 sandbox you would require the 2018Q4-tools bootstrap as well as the
-2018Q3-x86\_64 bootstrap.
+2018Q3-x86\_64 bootstrap.  The trunk tools bootstrap is bumped every so often
+to the most recent quarterly release.
 
 <a name="create-sandbox"/>
 
