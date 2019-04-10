@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2019Q1</a>
 1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2018Q4</a>
 1. <a href="#pkgsrc-2018Q3">Changes in pkgsrc-2018Q3</a>
 1. <a href="#pkgsrc-2018Q2">Changes in pkgsrc-2018Q2</a>
@@ -33,6 +34,64 @@ try to summarise the most important changes in each quarterly release.
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2019Q1"/>
+
+## Changes in pkgsrc-2019Q1
+
+This release drops support for i386 and multiarch packages.  For more
+information please see
+[RFD 167](https://github.com/joyent/rfd/blob/master/rfd/0167/README.md)
+
+- Number of binary packages available:
+  + x86\_64: 20,000+
+  + tools: 641
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + BIND 9.11.5pl4, 9.12.3pl4
+  + Dolphin Emulator 5.0
+  + Firefox 60.6.1, 66.0.1
+  + GCC 7.4.0
+  + Gitea 1.7.4
+  + Gnucash 3.4
+  + Go 1.11.6, 1.12.1
+  + LibreOffice 6.2.2.2
+  + MATE 1.22.0
+  + Midori 8.0
+  + MySQL 5.6.43, 5.7.25
+  + NPM 6.9.0
+  + Nextcloud 15.0.5
+  + Node.js 10.15.3
+  + ownCloud 10.1.0
+  + PHP 5.6.40, 7.1.27, 7.2.16, 7.3.3
+  + pkgin 0.11.7
+  + PostgreSQL 9.4.21, 9.5.16, 9.6.12, 10.7, 11.2
+  + Python 2.7.16, 3.4.10, 3.5.7, 3.6.8, 3.7.3
+  + Quassel 0.13.1
+  + Ruby 2.5.5, 2.6.2
+  + Ruby on Rails 5.2.2
+  + Rust 1.33.0
+  + SQLite 3.27.2
+  + SWI-Prolog 8.0.2
+  + Tor Browser 8.5
+  + vim 8.1.1004
+  + WebKitGTK 2.24.0
+  + Xen 4.11.1
+
+- Package removals include:
+  + PHP 7.0
+  + Ruby on Rails 3.2
+
+- Infrastructure changes:
+  + Go 1.12 is now the default.
+  + MAKE\_JOBS.pkgpath is now supported in mk.conf for per-package MAKE\_JOBS.
+
+- Commit stats since 2018Q4:
+  + 227 packages added
+  + 47 packages removed
+  + 2,174 package updates (to 1,561 unique packages)
+  + 4,624 commits from 72 contributors
 
 <a name="pkgsrc-2018Q4"/>
 
@@ -79,7 +138,7 @@ enabled in our binary packages.
 - Commit stats since 2018Q3:
   + 150 packages added
   + 13 packages removed
-  + 1,438 package updates (to 1061 unique packages)
+  + 1,438 package updates (to 1,061 unique packages)
   + 4,665 commits from 75 contributors
 
 <a name="pkgsrc-2018Q3"/>
