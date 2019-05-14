@@ -1,28 +1,27 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
-1. <a name="#installation">Installation</a>
-1. <a name="#configuration">Configuration</a>
-1. <a name="#bootstrap">Bootstrap</a>
-1. <a name="#configure-second-node">Configure Second Node</a>
-1. <a name="#configure-third-node">Configure Third Node</a>
-1. <a name="#restart-bootrap-host">Restart Bootstrap Host</a>
-1. <a name="#testing">Testing</a>
+1. <a href="#installation">Installation</a>
+1. <a href="#configuration">Configuration</a>
+1. <a href="#bootstrap">Bootstrap</a>
+1. <a href="#configure-second-node">Configure Second Node</a>
+1. <a href="#configure-third-node">Configure Third Node</a>
+1. <a href="#restart-bootrap-host">Restart Bootstrap Host</a>
+1. <a href="#testing">Testing</a>
 
 <a name="introduction"/>
 
 ## Introduction
 
 This document describes how to set up a replicating Percona MySQL cluster
-across 3 hosts.  Percona use the Galera replication plugin to ensure
-consistency across a cluster.
+across 3 hosts.
 
 <a name="installation"/>
 
 ## Installation
 
 For this example we will create 3 hosts, all running the minimal-64-lts 18.4.0
-image (c2c31b00-1d60-11e9-9a77-ff9f06554b0f).
+image (`c2c31b00-1d60-11e9-9a77-ff9f06554b0f`).
 
 | Hostname |   IP Address |
 |---------:|-------------:|
@@ -30,7 +29,7 @@ image (c2c31b00-1d60-11e9-9a77-ff9f06554b0f).
 |      db1 | 192.168.1.11 |
 |      db2 | 192.168.1.12 |
 
-After provisioning, the percona-cluster package is installed on each of them:
+After provisioning, install the percona-cluster package on each of them:
 
 ```console
 $ pkgin -y install percona-cluster
@@ -58,8 +57,8 @@ wsrep_node_name=db0
 wsrep_node_address=192.168.1.10
 ```
 
-Note the final two variables are specific to the host, so ensure db1 uses "db1"
-and "192.168.1.11" and so on.  You may also want to pick a more secure
+Note the final two variables are specific to the host, so ensure db1 uses `db1`
+and `192.168.1.11` and so on.  You may also want to pick a more secure
 `wsrep_sst_auth` password and a more appropriate `wsrep_cluster_name`.
 
 <a name="bootstrap"/>
@@ -71,14 +70,16 @@ cluster address to `gcomm://` and allows other hosts to be initialized.  We
 will choose db0 for this task.
 
 ```console
-db0$ /opt/local/lib/svc/method/mysqld bootstrap
+$ /opt/local/lib/svc/method/mysqld bootstrap
 ```
 
 We can check that it is initially up and running.
 
 ```console
-db0$ mysql -uroot
+$ mysql -uroot
+```
 
+```console
 mysql> show status like 'wsrep_local_state%';
 +---------------------------+--------------------------------------+
 | Variable_name             | Value                                |
@@ -114,17 +115,17 @@ mysql> FLUSH PRIVILEGES;
 
 ## Configure Second Node
 
-Now we can start the Percona service as normal on db1:
+Now we can start the Percona service as normal on `db1`:
 
 ```console
-db1$ svcadm enable percona
+$ svcadm enable percona
 ```
 
 Tailing the error log should show things happening, and eventually showing the
 cluster is now ready.
 
 ```console
-db1$ tail -f /var/log/mysql/error.log
+$ tail -f /var/log/mysql/error.log
 ...
 2019-05-14T08:52:22.220926Z 0 [Note] WSREP: New COMPONENT: primary = yes, bootstrap = no, my_idx = 1, memb_num = 2
 ...
@@ -166,10 +167,10 @@ mysql> show status like 'wsrep_cluster%';
 
 ## Configure Third Node
 
-Finally we can start up the third node:
+Finally we can start up the third node on `db2`:
 
 ```console
-db1$ svcadm enable percona
+$ svcadm enable percona
 ```
 
 and eventually this should show up as synced.
@@ -191,11 +192,12 @@ mysql> show status like 'wsrep_cluster%';
 
 ## Restart Bootstrap Host
 
-Now that the cluster is bootstrapped we can restart the mysqld on db0 into
+Now that the cluster is bootstrapped we can restart the mysqld on `db0` into
 normal operation.
 
 ```console
-db0$ /opt/local/lib/svc/method/mysqld stop
+: Back on db0
+$ /opt/local/lib/svc/method/mysqld stop
 ```
 
 Wait for mysqld to stop, and then enable the main service.  You may wish to
@@ -203,7 +205,7 @@ again look at `show status` and the error logs on the other hosts to verify
 that the host is taken out of the cluster and then re-inserted.
 
 ```console
-db0$ svcadm enable percona
+$ svcadm enable percona
 ```
 
 <a name="testing"/>
@@ -213,13 +215,13 @@ db0$ svcadm enable percona
 We can now test replication by performing database modifications across all
 three nodes and ensuring that the changes show up across them all.
 
-Create a database on db0:
+Create a database on `db0`:
 
 ```console
 mysql@db0> CREATE DATABASE test;
 ```
 
-Create a table on db1:
+Create a table on `db1`:
 
 ```console
 mysql@db1> USE test;
@@ -227,13 +229,13 @@ mysql@db1> CREATE TABLE example (node_id INTEGER PRIMARY KEY,
                                  node_name VARCHAR(30));
 ```
 
-Insert data on db2:
+Insert data on `db2`:
 
 ```console
 mysql@db2> INSERT INTO test.example VALUES (2, 'db2');
 ```
 
-Verify it shows up on db0:
+Verify it shows up on `db0`:
 
 ```console
 mysql@db0> SELECT * FROM test.example;
@@ -246,18 +248,19 @@ mysql@db0> SELECT * FROM test.example;
 
 At this point we're happy that replication works ok when everything is fine,
 but it's also worth testing what happens when things go wrong.  For this we
-will simulate a network failure on a host, for example on db2, prior to writing
-some data to the cluster on db1:
+will simulate a network failure on a host, for example on `db2`, prior to
+writing some data to the cluster on `db1`:
 
 ```console
-db2$ ifconfig net0 down
+: On db2
+$ ifconfig net0 down
 ```
 
 ```console
 mysql@db1> INSERT INTO test.example VALUES (1, 'db1');
 ```
 
-The view from db0 should be fine, but trying to access the cluster from db2
+The view from `db0` should be fine, but trying to access the cluster from `db2`
 should result in failure:
 
 ```console
@@ -279,7 +282,7 @@ Bringing the interface back up should initiate a replication event and after
 a little while db2 should be back up and in sync:
 
 ```console
-db2$ ifconfig net0 up
+$ ifconfig net0 up
 ```
 
 ```console
