@@ -10,6 +10,7 @@ About
 
 Usage Guides
 * [DNS / DHCP](/joyent/pkgsrc/wiki/use:dns-dhcp)
+* [MySQL Cluster](/joyent/pkgsrc/wiki/use:percona-cluster)
 
 Package Development
 * [Setup](/joyent/pkgsrc/wiki/pkgdev:setup)
