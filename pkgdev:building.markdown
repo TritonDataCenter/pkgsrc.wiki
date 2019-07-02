@@ -288,6 +288,18 @@ You can now install the package outside of the sandbox using:
 $ pkg_add /data/packages/SmartOS/2016Q4/x86_64/All/nmap-7.40.tgz
 ```
 
+Note that in newer releases `pkg_add` will by default reject any packages that
+are not PGP signed in order to increase security.  This is configured with the
+`VERIFIED_INSTALLATION` setting in `/opt/local/etc/pkg_install.conf`.  Your
+choices here are either to follow the document on setting up [signed
+packages](/joyent/pkgsrc/wiki/pkgdev:signing), modify `pkg_install.conf` and
+remove the `VERIFIED_INSTALLATION` setting, or temporarily avoid the
+configuration file completely.  You can achieve the latter with:
+
+```console
+$ pkg_add -C /dev/null /path/to/package.tgz
+```
+
 <a name="cleanup"/>
 
 ## Cleanup
