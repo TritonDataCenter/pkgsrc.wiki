@@ -60,6 +60,7 @@ enabled in our binary packages.
   + Mutt 1.21.1
   + Nextcloud 16.0.1
   + Node.js 10.16.0
+  + OpenSSL 1.0.2s
   + PHP 7.1.30, 7.2.19, 7.3.6
   + pkgin 0.12.0
   + PostgreSQL 9.4.23, 9.5.18, 9.6.14, 10.9, 11.4
