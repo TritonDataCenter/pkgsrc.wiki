@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2019Q2</a>
 1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2019Q1</a>
 1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2018Q4</a>
 1. <a href="#pkgsrc-2018Q3">Changes in pkgsrc-2018Q3</a>
@@ -27,13 +28,67 @@
 
 ## Introduction
 
-With 18,000+ packages being constantly updated and changed, producing a full
-ChangeLog would be an exercise in futility and not very helpful.  So instead we
-try to summarise the most important changes in each quarterly release.
+With around 20,000 packages being constantly updated and changed, producing a
+full ChangeLog would be an exercise in futility and not very helpful.  So
+instead we try to summarise the most important changes in each quarterly
+release.
 
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2019Q2"/>
+
+## Changes in pkgsrc-2019Q2
+
+- Number of binary packages available:
+  + x86\_64: 17,750
+  + tools: 745
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + BIND 9.11.8, 9.12.4pl2, 9.14.3
+  + Emacs 26.2
+  + Firefox 60.7.2, 67.0.4
+  + GCC 8.3.0
+  + Go 1.11.10, 1.12.5
+  + gpsd 3.18.1
+  + Irssi 1.2.1
+  + LibreOffice 6.2.4.2
+  + MATE 1.22.1
+  + MySQL 8.0.16, 5.6.44, 5.7.26
+  + Mutt 1.21.1
+  + Nextcloud 16.0.1
+  + Node.js 10.16.0
+  + PHP 7.1.30, 7.2.19, 7.3.6
+  + pkgin 0.12.0
+  + PostgreSQL 9.4.23, 9.5.18, 9.6.14, 10.9, 11.4
+  + Python 2.7.16, 3.6.8, 3.7.3
+  + Ruby 2.4.6, 2.6.3
+  + Ruby on Rails 4.2.11.1, 5.1.6.2, 5.2.3
+  + Rust 1.35.0
+  + SQLite 3.28.0
+  + WebKitGTK 2.24.2
+
+- Package removals include:
+  + BIND 9.10
+  + Firefox 3.6, 45
+  + PostgreSQL 9.3
+  + Python 3.4, 3.5
+  + Ruby 2.3
+  + Sun JRE/JDK 6
+
+- Infrastructure changes:
+  + Python 3.7 is now the default python, changing from 2.7.
+  + Added support for LIBRSVG_TYPE that can be set to 'c' or 'rust' to
+    respectively select librsvg C implementation (version 2.40.20) or
+    Rust implementation (version 2.44.14, currently maintained version).
+
+- Commit stats since 2019Q1:
+  + 84 packages added
+  + 61 packages removed
+  + 1,881 package updates (to 1,350 unique packages)
+  + 3,574 commits from 73 contributors
 
 <a name="pkgsrc-2019Q1"/>
 
