@@ -1,8 +1,8 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
-1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2019Q2</a>
-1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2019Q1</a>
+1. <a href="#pkgsrc-2019Q2">Changes in pkgsrc-2019Q2</a>
+1. <a href="#pkgsrc-2019Q1">Changes in pkgsrc-2019Q1</a>
 1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2018Q4</a>
 1. <a href="#pkgsrc-2018Q3">Changes in pkgsrc-2018Q3</a>
 1. <a href="#pkgsrc-2018Q2">Changes in pkgsrc-2018Q2</a>
