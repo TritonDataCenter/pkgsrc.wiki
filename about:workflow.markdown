@@ -15,6 +15,7 @@
     1. <a href="#pbulk">pbulk</a>
     1. <a href="#pbulkmulti">pbulkmulti</a>
     1. <a href="#release">release</a>
+1. <a href="#new-release-branch">Creating A New Release Branch</a>
 1. <a href="#faq">FAQ</a>
     1. <a href="#faq-pkgpath">Find which repository a package came from</a>
 
@@ -40,7 +41,7 @@ upstream repositories:
 
 This is the primary repository, located at <https://github.com/joyent/pkgsrc/>,
 and contains the majority of packages.  It is a downstream fork of the official
-pkgsrc repository.
+<https://github.com/netbsd/pkgsrc/> repository.
 
 <a name="pkgsrc-joyent"/>
 
@@ -116,7 +117,7 @@ We have developed a number of patch sets that are not yet suitable for pushing
 upstream to pkgsrc.  In order to keep track of them they are separated into
 feature branches and then merged together to form our release branch.
 
-For our 2017Q4 release it looks something like this:
+As of our 2019Q4 release it looks something like this:
 
 ```
 ┌──────────────────────────────────────┬───────────────────────────────────────┐
@@ -129,20 +130,20 @@ For our 2017Q4 release it looks something like this:
 │     └────────────┬─────────────┘     │     └──────────────────────────┘      │
 │                  v                   │                                       │
 │     ┌──────────────────────────┐     │     ┌──────────────────────────┐      │
-│     │       pkgsrc-2017Q4      ├──────────>│      pkgsrc-2017Q4       │      │
+│     │       pkgsrc-2019Q4      ├──────────>│      pkgsrc-2019Q4       │      │
 │     └──────────────────────────┘     │     └────────────┬─────────────┘      │
 │                                      │                  v                    │
 │                                      │ ┌──────────────────────────────────┐  │
-│                                      │ │ joyent/feature/backports/2017Q4  │  │
-│                                      │ │ joyent/feature/ctf/2017Q4        │  │
-│                                      │ │ joyent/feature/miscfix/2017Q4    │  │
-│                                      │ │ joyent/feature/multiarch/2017Q4  │  │
-│                                      │ │ joyent/feature/pbulk/2017Q4      │  │
-│                                      │ │ joyent/feature/pbulkmulti/2017Q4 │  │
+│                                      │ │ joyent/feature/backports/2019Q4  │  │
+│                                      │ │ joyent/feature/ctf/2019Q4        │  │
+│                                      │ │ joyent/feature/miscfix/2019Q4    │  │
+│                                      │ │ joyent/feature/openssl111/2019Q4 │  │
+│                                      │ │ joyent/feature/pbulk/2019Q4      │  │
+│                                      │ │ joyent/feature/pbulkmulti/2019Q4 │  │
 │                                      │ └────────────────┬─────────────────┘  │
 │                                      │                  v                    │
 │                                      │     ┌──────────────────────────┐      │
-│                                      │     │   joyent/release/2017Q4  │      │
+│                                      │     │   joyent/release/2019Q4  │      │
 │                                      │     └──────────────────────────┘      │
 └──────────────────────────────────────┴───────────────────────────────────────┘
 ```
@@ -167,14 +168,14 @@ used as the basis for our feature branches documented below.
 
 A branch where we perform our own pullups of changes from pkgsrc trunk that
 might not be suitable for general pkgsrc use, or are done after releng-pkgsrc
-have stopped maintaining their branch.
+have stopped maintaining their branch.  These branches are usually only created
+for LTS branches.
 
 <a name="ctf"/>
 
 ### ctf
 
-Our CTF work for pkgsrc-2017Q4 that enables CTF debugging support in supported
-packages.
+Our CTF work that enables CTF debugging support in supported packages.
 
 <a name="miscfix"/>
 
@@ -183,13 +184,12 @@ packages.
 A general dumping ground for changes that aren't big enough for their own
 branch.
 
-<a name="multiarch"/>
+<a name="openssl111"/>
 
-### multiarch
+### openssl111
 
-Our branch to add multiarch support to our packages, see
-<http://www.perkin.org.uk/posts/multiarch-package-support-in-smartos.html> for
-more details.
+A temporary development branch for upgrading to OpenSSL 1.1.1, as support had
+not yet been merged into pkgsrc trunk in time for the 2019Q4 release.
 
 <a name="pbulk"/>
 
@@ -213,6 +213,164 @@ pkgsrc instead of just the default.
 This is a combined merge of all of the feature branches, plus the addition of
 our pkgsrc-joyent and pkgsrc-wip submodules.  This is the branch that is used
 to build the release packages.
+
+<a name="new-release-branch"/>
+
+## Creating A New Release Branch
+
+First, ensure your pkgsrc git clone has the following remotes configured:
+
+```
+netbsd	git@github.com:NetBSD/pkgsrc.git (fetch)
+netbsd	git@github.com:NetBSD/pkgsrc.git (push)
+origin	git@github.com:joyent/pkgsrc.git (fetch)
+origin	git@github.com:joyent/pkgsrc.git (push)
+```
+
+And that the `joyent` and `wip` sub-directories are available with the
+following remotes configured:
+
+```
+# joyent
+origin	git://github.com/joyent/pkgsrc-joyent.git (fetch)
+origin	git@github.com:joyent/pkgsrc-joyent.git (push)
+
+# wip
+netbsd	git@github.com:NetBSD/pkgsrc-wip.git (fetch)
+netbsd	git@github.com:NetBSD/pkgsrc-wip.git (push)
+origin	git://github.com/joyent/pkgsrc-wip.git (fetch)
+origin	git@github.com:joyent/pkgsrc-wip.git (push)
+```
+
+Create our copy of the upstream tracking branch:
+
+```console
+BRANCH=2019Q4
+git fetch netbsd
+git checkout -b pkgsrc-${BRANCH} netbsd/pkgsrc-${BRANCH}
+git push -u origin pkgsrc-${BRANCH}
+```
+
+Calculate the common ancestor commit between the branch and trunk, this will be
+our branch point:
+
+```console
+sha1=$(git rev-list --boundary pkgsrc-${BRANCH}..netbsd/trunk | awk '/^-/ {sub(/^-/, ""); print}')
+git show ${sha1}
+```
+
+Update trunk to the branch point.  This ensures that when we create the
+quarterly branches from their trunk counterparts that we do not have any
+conflicts to manage:
+
+```console
+git checkout trunk
+git pull -r netbsd $sha1
+git push -v
+```
+
+For each of our current trunk feature trees, update them to the branch point,
+and rebase to tidy up any fixup commits and ensure our changes are the most
+recent.  As we're rebasing, a force commit is required, so you may want to be
+careful to verify what you're about to push.
+
+```console
+git branch -r | grep feature.*trunk
+
+for branch in each trunk feature branch that is still active; do
+  git checkout joyent/feature/${branch}/trunk
+  git pull -r origin trunk
+  git push -fv
+done
+```
+
+Create the quarterly branches, based on the trunk branches.  There's probably
+a simpler way to do this with git, but this is the method that's worked thus
+far.
+
+```console
+for branch in each feature branch; do
+
+	# Extract current patches
+	git format-patch -p --ignore-submodules --no-merges \
+	    -o ~/commits-${branch} \
+	    --all-match --author="@joyent.com" \
+	    joyent/feature/${branch}/trunk ${sha1}
+
+	# Create new branch
+	git checkout -b joyent/feature/${branch}/${BRANCH} pkgsrc-${BRANCH}
+
+	# Apply patch set
+	git am --3way ~/commits-${branch}/*
+
+	# Push new branch
+	git push -u origin joyent/feature/${branch}/${BRANCH}
+
+	# Clean up commits directory.
+	rm -rf ~/commits-${branch}
+
+done
+```
+
+If this is a quarterly release, create the backports branch:
+
+```console
+git checkout -b joyent/feature/backports/${BRANCH} pkgsrc-${BRANCH}
+git push -u origin joyent/feature/backports/${BRANCH}
+```
+
+Now we're ready to create the release branch:
+
+```console
+git checkout -b joyent/release/${BRANCH} pkgsrc-${BRANCH}
+```
+
+Merge in the appropriate feature trees.  It's worth doing miscfix first as
+it's the largest.  There may be release-specific branches, e.g. openssl111.
+
+```console
+git merge joyent/feature/miscfix/${BRANCH}
+git merge joyent/feature/ctf/${BRANCH}
+git merge joyent/feature/pbulk/${BRANCH}
+git merge joyent/feature/pbulkmulti/${BRANCH}
+```
+
+Update joyent submodule:
+
+```console
+(cd joyent; git pull)
+```
+
+Update wip submodule and create branch:
+
+```console
+(
+    cd wip
+    git fetch --all
+    git checkout master
+    git pull -r netbsd master
+    git push -fv
+    git checkout -b ${BRANCH} master
+    git push -u origin ${BRANCH}
+)
+```
+
+Add the submodules:
+
+```console
+git submodule add git://github.com/joyent/pkgsrc-joyent.git joyent
+git submodule add git://github.com/joyent/pkgsrc-wip.git wip
+git config -f .gitmodules submodule.wip.branch ${BRANCH}
+git add .gitmodules
+git commit -m "Add 'joyent' and 'wip' submodules."
+```
+
+When you're ready to push (it's usually best to configure Jenkins etc first),
+then do so:
+
+```console
+git push -u origin joyent/release/${BRANCH}
+```
 
 <a name="faq"/>
 
