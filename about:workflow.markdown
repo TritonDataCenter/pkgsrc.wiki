@@ -220,7 +220,8 @@ to build the release packages.
 
 First, ensure your pkgsrc git clone has the following remotes configured:
 
-```
+```bash
+$ cd pkgsrc; git remote -v
 netbsd	git@github.com:NetBSD/pkgsrc.git (fetch)
 netbsd	git@github.com:NetBSD/pkgsrc.git (push)
 origin	git@github.com:joyent/pkgsrc.git (fetch)
@@ -230,12 +231,14 @@ origin	git@github.com:joyent/pkgsrc.git (push)
 And that the `joyent` and `wip` sub-directories are available with the
 following remotes configured:
 
-```
-# joyent
+```bash
+$ cd pkgsrc/joyent; git remote -v
 origin	git://github.com/joyent/pkgsrc-joyent.git (fetch)
 origin	git@github.com:joyent/pkgsrc-joyent.git (push)
+```
 
-# wip
+```bash
+$ cd pkgsrc/wip; git remote -v
 netbsd	git@github.com:NetBSD/pkgsrc-wip.git (fetch)
 netbsd	git@github.com:NetBSD/pkgsrc-wip.git (push)
 origin	git://github.com/joyent/pkgsrc-wip.git (fetch)
@@ -244,29 +247,30 @@ origin	git@github.com:joyent/pkgsrc-wip.git (push)
 
 Create our copy of the upstream tracking branch:
 
-```console
-BRANCH=2019Q4
-git fetch netbsd
-git checkout -b pkgsrc-${BRANCH} netbsd/pkgsrc-${BRANCH}
-git push -u origin pkgsrc-${BRANCH}
+```bash
+$ BRANCH=2019Q4
+$ cd pkgsrc
+$ git fetch netbsd
+$ git checkout -b pkgsrc-${BRANCH} netbsd/pkgsrc-${BRANCH}
+$ git push -u origin pkgsrc-${BRANCH}
 ```
 
 Calculate the common ancestor commit between the branch and trunk, this will be
 our branch point:
 
-```console
-sha1=$(git rev-list --boundary pkgsrc-${BRANCH}..netbsd/trunk | awk '/^-/ {sub(/^-/, ""); print}')
-git show ${sha1}
+```bash
+$ sha1=$(git rev-list --boundary pkgsrc-${BRANCH}..netbsd/trunk | awk '/^-/ {sub(/^-/, ""); print}')
+$ git show ${sha1}
 ```
 
 Update trunk to the branch point.  This ensures that when we create the
 quarterly branches from their trunk counterparts that we do not have any
 conflicts to manage:
 
-```console
-git checkout trunk
-git pull -r netbsd $sha1
-git push -v
+```bash
+$ git checkout trunk
+$ git pull -r netbsd $sha1
+$ git push -v
 ```
 
 For each of our current trunk feature trees, update them to the branch point,
@@ -274,10 +278,10 @@ and rebase to tidy up any fixup commits and ensure our changes are the most
 recent.  As we're rebasing, a force commit is required, so you may want to be
 careful to verify what you're about to push.
 
-```console
-git branch -r | grep feature.*trunk
+```bash
+$ git branch -r | grep feature.*trunk
 
-for branch in each trunk feature branch that is still active; do
+$ for branch in each trunk feature branch that is still active; do
   git checkout joyent/feature/${branch}/trunk
   git pull -r origin trunk
   git push -fv
@@ -288,8 +292,8 @@ Create the quarterly branches, based on the trunk branches.  There's probably
 a simpler way to do this with git, but this is the method that's worked thus
 far.
 
-```console
-for branch in each feature branch; do
+```bash
+$ for branch in each feature branch; do
 
 	# Extract current patches
 	git format-patch -p --ignore-submodules --no-merges \
@@ -314,37 +318,37 @@ done
 
 If this is a quarterly release, create the backports branch:
 
-```console
-git checkout -b joyent/feature/backports/${BRANCH} pkgsrc-${BRANCH}
-git push -u origin joyent/feature/backports/${BRANCH}
+```bash
+$ git checkout -b joyent/feature/backports/${BRANCH} pkgsrc-${BRANCH}
+$ git push -u origin joyent/feature/backports/${BRANCH}
 ```
 
 Now we're ready to create the release branch:
 
-```console
-git checkout -b joyent/release/${BRANCH} pkgsrc-${BRANCH}
+```bash
+$ git checkout -b joyent/release/${BRANCH} pkgsrc-${BRANCH}
 ```
 
 Merge in the appropriate feature trees.  It's worth doing miscfix first as
 it's the largest.  There may be release-specific branches, e.g. openssl111.
 
-```console
-git merge joyent/feature/miscfix/${BRANCH}
-git merge joyent/feature/ctf/${BRANCH}
-git merge joyent/feature/pbulk/${BRANCH}
-git merge joyent/feature/pbulkmulti/${BRANCH}
+```bash
+$ git merge joyent/feature/miscfix/${BRANCH}
+$ git merge joyent/feature/ctf/${BRANCH}
+$ git merge joyent/feature/pbulk/${BRANCH}
+$ git merge joyent/feature/pbulkmulti/${BRANCH}
 ```
 
 Update joyent submodule:
 
-```console
-(cd joyent; git pull)
+```bash
+$ (cd joyent; git pull)
 ```
 
 Update wip submodule and create branch:
 
-```console
-(
+```bash
+$ (
     cd wip
     git fetch --all
     git checkout master
@@ -357,19 +361,19 @@ Update wip submodule and create branch:
 
 Add the submodules:
 
-```console
-git submodule add git://github.com/joyent/pkgsrc-joyent.git joyent
-git submodule add git://github.com/joyent/pkgsrc-wip.git wip
-git config -f .gitmodules submodule.wip.branch ${BRANCH}
-git add .gitmodules
-git commit -m "Add 'joyent' and 'wip' submodules."
+```bash
+$ git submodule add git://github.com/joyent/pkgsrc-joyent.git joyent
+$ git submodule add git://github.com/joyent/pkgsrc-wip.git wip
+$ git config -f .gitmodules submodule.wip.branch ${BRANCH}
+$ git add .gitmodules
+$ git commit -m "Add 'joyent' and 'wip' submodules."
 ```
 
 When you're ready to push (it's usually best to configure Jenkins etc first),
 then do so:
 
-```console
-git push -u origin joyent/release/${BRANCH}
+```bash
+$ git push -u origin joyent/release/${BRANCH}
 ```
 
 <a name="faq"/>
