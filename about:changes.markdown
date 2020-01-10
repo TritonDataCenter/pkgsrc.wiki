@@ -46,8 +46,8 @@ enabled in our binary packages.
 New LTS release.
 
 - Number of binary packages available:
-  + x86\_64: 18,250
-  + tools: 700
+  + x86\_64: 18,250+
+  + tools: 700+
 
 - Notable new packages and updates (not all necessarily available as binary
   packages) include:
@@ -101,8 +101,8 @@ be resolved prior to release, most notably MesaLib, the pkgsrc-2019Q3 wasn't
 particularly recommended, and as such a full set of changes is not listed.
 
 - Number of binary packages available:
-  + x86\_64: 16,500
-  + tools: 740
+  + x86\_64: 16,500+
+  + tools: 700+
 
 - Infrastructure changes:
   + The SmartOS platform used to build the packages has been bumped from
@@ -120,8 +120,8 @@ particularly recommended, and as such a full set of changes is not listed.
 ## Changes in pkgsrc-2019Q2
 
 - Number of binary packages available:
-  + x86\_64: 17,750
-  + tools: 745
+  + x86\_64: 17,750+
+  + tools: 700+
 
 - Notable new packages and updates (not all necessarily available as binary
   packages) include:
