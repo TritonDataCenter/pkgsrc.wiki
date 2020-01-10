@@ -1,6 +1,8 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2019Q4">Changes in pkgsrc-2019Q4</a>
+1. <a href="#pkgsrc-2019Q3">Changes in pkgsrc-2019Q3</a>
 1. <a href="#pkgsrc-2019Q2">Changes in pkgsrc-2019Q2</a>
 1. <a href="#pkgsrc-2019Q1">Changes in pkgsrc-2019Q1</a>
 1. <a href="#pkgsrc-2018Q4">Changes in pkgsrc-2018Q4</a>
@@ -36,6 +38,79 @@ release.
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2019Q4"/>
+
+## Changes in pkgsrc-2019Q4
+
+New LTS release.
+
+- Number of binary packages available:
+  + x86\_64: 18,250
+  + tools: 700
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + Ansible 2.9.2
+  + BIND 9.11.13 9.14.9
+  + Clang/LLVM 9.0.0
+  + Emacs 26.3, 27.0.50
+  + Git 2.24.1
+  + Go 1.10.8, 1.11.13, 1.12.14, 1.13.5
+  + Irssi 1.2.2
+  + Mesa 19.2.7
+  + MySQL 8.0.16, 5.6.46, 5.7.28
+  + Mutt 1.13.2
+  + Nextcloud 17.0.0
+  + Node.js 10.18.0, 12.14.1, 13.3.0
+  + OpenSSL 1.1.1d
+  + PHP 7.2.26, 7.3.13, 7.4.1
+  + pkgin 0.14.0
+  + PostgreSQL 9.4.25, 9.5.20, 9.6.16, 10.11, 11.6, 12.1
+  + Python 2.7.17, 3.6.9, 3.7.5, 3.8.0
+  + Ruby 2.4.9, 2.5.7, 2.6.5
+  + Rust 1.40.0
+  + SQLite 3.30.1
+
+- Package removals include:
+  + BIND 9.12
+  + Node.js 6
+  + PHP 7.1
+
+- Infrastructure changes:
+  + Binaries are no longer build with Spectre mitigation flags.  It is unclear
+    that they were providing any security enhancements, especially with newer
+    CPUs containing related silicon changes, whilst they were definitely
+    impacting performance, notably in Python.
+
+- Commit stats since 2019Q3:
+  + 191 packages added
+  + 96 packages removed
+  + 1,872 package updates (to 1,390 unique packages)
+  + 4,730 commits from 73 contributors
+
+<a name="pkgsrc-2019Q3"/>
+
+## Changes in pkgsrc-2019Q3
+
+Due to a number of package updates resulting in failures that weren't able to
+be resolved prior to release, most notably MesaLib, the pkgsrc-2019Q3 wasn't
+particularly recommended, and as such a full set of changes is not listed.
+
+- Number of binary packages available:
+  + x86\_64: 16,500
+  + tools: 740
+
+- Infrastructure changes:
+  + The SmartOS platform used to build the packages has been bumped from
+    20141030 to 20161222.  Packages are unlikely to continue working on systems
+    older than that.
+
+- Commit stats since 2019Q2:
+  + 303 packages added
+  + 185 packages removed
+  + 1,682 package updates (to 1,280 unique packages)
+  + 4,297 commits from 74 contributors
 
 <a name="pkgsrc-2019Q2"/>
 
