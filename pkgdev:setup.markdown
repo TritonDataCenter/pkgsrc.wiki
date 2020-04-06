@@ -129,7 +129,6 @@ following contents:
 
 If you are performing bulk builds across multiple hosts then you'll need to
 set up additional IP addresses accordingly.
-```
 
 Check that the directories are exported.  The NFS daemon detects changes to
 `/etc/exports` and will update mounts automatically.
@@ -175,10 +174,11 @@ rsync -av \
 # 10.14 (Mojave) or 10.15 (Catalina).  Use the correct version, as there are
 # differences in the setups, as Catalina has forced us to make some changes.
 #
-macos=10.14	# Mojave
-macos=10.15	# Catalina
+mac_version=10.14	# Mojave
+mac_version=10.15	# Catalina
+
 rsync -av \
-    rsync://pkgsrc.joyent.com/pkgsrc-joyent/packages/Darwin/${macos} \
+    rsync://pkgsrc.joyent.com/pkgsrc-joyent/packages/Darwin/${mac_version} \
     /Volumes/data/packages/Darwin/
 ```
 
@@ -355,18 +355,29 @@ The pkgbuild repository aims to recreate the same environment that produces the
 official Joyent binaries.  The `run-sandbox` script prepares a chroot
 environment with everything set up ready to build packages.  It takes a single
 argument which is the pkgbuild configuration to use, based on one of the
-directories under `/data/pkgbuild/conf`.
+directories under `pkgbuild/conf`.
 
 Some examples:
 
-```console
-run-sandbox trunk-x86_64            # Create a trunk 64-bit SmartOS sandbox
-run-sandbox 2019Q4-x86_64           # Create a 19.4.x SmartOS sandbox
-run-sandbox 2018Q4-tools            # Create a 19.4.x GZ "tools" SmartOS sandbox
-run-sandbox macos14-trunk-x86_64    # Create a macOS sandbox for 10.14 Mojave
-run-sandbox macos15-trunk-x86_64    # Create a macOS sandbox for 10.15 Catalina
-run-sandbox el6-trunk-x86_64        # Create a CentOS/etc 6.x Linux sandbox
-run-sandbox el7-trunk-x86_64        # Create a CentOS/etc 7.x Linux sandbox
+```bash
+#
+# SmartOS/illumos
+#
+run-sandbox trunk-x86_64            # Create a trunk 64-bit sandbox
+run-sandbox 2019Q4-x86_64           # Create a 19.4.x sandbox
+run-sandbox 2019Q4-tools            # Create a 19.4.x GZ "tools" sandbox
+
+#
+# macOS
+#
+run-sandbox macos14-trunk-x86_64    # Create a 10.14 Mojave sandbox
+run-sandbox macos15-trunk-x86_64    # Create a 10.15 Catalina sandbox
+
+#
+# Linux (CentOS / RedHat Enterprise Linux / Oracle Linux / etc.)
+#
+run-sandbox el6-trunk-x86_64        # Create an Enterprise Linux 6.x sandbox
+run-sandbox el7-trunk-x86_64        # Create an Enterprise Linux 7.x sandbox
 ```
 
 Once you have successfully created a sandbox you can move onto [building
