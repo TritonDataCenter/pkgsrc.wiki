@@ -2,7 +2,7 @@
 
 1. <a href="#introduction">Introduction</a>
 1. <a href="#os-setup">OS setup</a>
-    1. <a href="#os-setup-smartos">SmartOS</a>
+    1. <a href="#os-setup-smartos">SmartOS / illumos</a>
     1. <a href="#os-setup-macos">macOS</a>
     1. <a href="#os-setup-ubuntu-linux">Ubuntu Linux</a>
     1. <a href="#os-setup-redhat-linux">RedHat Linux</a>
@@ -26,30 +26,32 @@ Follow the instructions below for your target OS.
 
 <a name="os-setup-smartos"/>
 
-### SmartOS
+### SmartOS / illumos
 
 For SmartOS users we provide a `pkgbuild` image.  This contains everything you
 need to get going quickly.
 
 Use the image version which matches the package set you want to build.  For
-example, to build packages for 18.4.x/2018Q4 images use the latest 18.4.x
+example, to build packages for 19.4.x/2019Q4 images use the latest 19.4.x
 pkgbuild image.
 
 ```console
 $ imgadm update
-$ imgadm avail | awk '/pkgbuild.*18.4/ {print}'
-51bc0e6a-1d8a-11e9-85da-6f79abb24866 pkgbuild 18.4.0 smartos zone-dataset 2019-01-21
-$ imgadm import 51bc0e6a-1d8a-11e9-85da-6f79abb24866
+
+$ imgadm avail | awk '/pkgbuild.*19.4/ {print}'
+d001d2b4-3157-11ea-832d-df421d070030 pkgbuild 19.4.0 smartos zone-dataset 2020-01-07
+
+$ imgadm import d001d2b4-3157-11ea-832d-df421d070030
 ```
 
 Alternatively if you wish to develop against trunk, it's recommended to use the
-latest trunk image which is available separately from
-https://pkgsrc.joyent.com/images/
+latest trunk image:
 
 ```console
-$ curl -O https://pkgsrc.joyent.com/images/pkgbuild-20190317.json
-$ curl -O https://pkgsrc.joyent.com/images/pkgbuild-20190317.zfs.gz
-$ imgadm install -m pkgbuild-20190317.json -f pkgbuild-20190317.zfs.gz
+$ imgadm avail | awk '/pkgbuild-trunk/ {print}'
+d7d6c04c-40e5-11ea-8c6c-67ed0cdd2dfe pkgbuild-trunk 20200124 smartos zone-dataset 2020-01-27
+
+$ imgadm import d7d6c04c-40e5-11ea-8c6c-67ed0cdd2dfe
 ```
 
 Create a zone using the chosen image uuid, giving it plenty of RAM and quota if
@@ -58,8 +60,8 @@ you are planning to build large packages.  For example:
 ```json
 {
   "brand": "joyent",
-  "image_uuid": "51bc0e6a-1d8a-11e9-85da-6f79abb24866",
-  "alias": "pkgbuild-18-4",
+  "image_uuid": "d7d6c04c-40e5-11ea-8c6c-67ed0cdd2dfe",
+  "alias": "pkgbuild-trunk",
   "max_physical_memory": 8192,
   "quota": 16,
   "resolvers": [
@@ -88,43 +90,45 @@ Create the pbulk user, used for unprivileged builds.  The easiest way to do
 this is via the System Preferences dialog, but if you wish to use the command
 line then something like might work (adjust UID for your system):
 
-```console
-$ user="pbulk"
-$ uid=500
-$ gid=20
-$ comment="pbulk user"
+```bash
+user="pbulk"
+uid=500
+gid=20
+comment="pbulk user"
 
-$ dscl . -create /users/$user RecordName $user
-$ dscl . -create /users/$user RecordType dsRecTypeNative:users
-$ dscl . -create /users/$user UniqueID $uid
-$ dscl . -create /users/$user PrimaryGroupID $gid
-$ dscl . -create /users/$user NFSHomeDirectory "/Users/$user"
-$ dscl . -create /users/$user UserShell "/bin/bash"
-$ dscl . -create /users/$user Comment "$comment"
-$ dscl . -delete /users/$user AuthenticationAuthority
-$ dscl . -create /users/$user Password '*'
-$ dscl . -create /users/$user IsHidden 1
+dscl . -create /users/$user RecordName $user
+dscl . -create /users/$user RecordType dsRecTypeNative:users
+dscl . -create /users/$user UniqueID $uid
+dscl . -create /users/$user PrimaryGroupID $gid
+dscl . -create /users/$user NFSHomeDirectory "/Users/$user"
+dscl . -create /users/$user UserShell "/bin/bash"
+dscl . -create /users/$user Comment "$comment"
+dscl . -delete /users/$user AuthenticationAuthority
+dscl . -create /users/$user Password '*'
+dscl . -create /users/$user IsHidden 1
 
-$ mkdir /Users/pbulk
-$ chown pbulk:staff /Users/pbulk
+mkdir /Users/pbulk
+chown pbulk:staff /Users/pbulk
 ```
 
-macOS can run into issues with case-insensitive file systems, so it is often
-worth creating a separate file system image on which to store pkgsrc.
+Create an APFS volume called "data", ensuring that it is case-sensitive.  We
+try to avoid case-insensitive issues in pkgsrc but there's always a chance
+that something is missed, so this avoids potential problems.
+
+This should be mounted at `/Volumes/data`.
+
+In order to perform sandbox builds, a number of directories are loopback
+mounted over NFS.  This requires `/etc/exports` to be configured with the
+following contents:
 
 ```console
-$ hdiutil create -fs JHFS+X -size 10g -type SPARSE -volname "data" data
-$ sudo hdiutil attach -mountpoint /data data.sparseimage
+/			-alldirs -maproot=root 127.0.0.1
+/Volumes/data		-alldirs -maproot=root 127.0.0.1
+/System/Volumes/Data	-alldirs -maproot=root 127.0.0.1
 ```
 
-This directory will need to be NFS exported for the sandboxes to access it, as
-macOS does not ship with any adequate null/bind mount options.
-
-```console
-$ cat >/etc/exports <<EOF
-/data				-alldirs -maproot=root 127.0.0.1
-/private/var/spool/postfix	-maproot=root 127.0.0.1
-EOF
+If you are performing bulk builds across multiple hosts then you'll need to
+set up additional IP addresses accordingly.
 ```
 
 Check that the directories are exported.  The NFS daemon detects changes to
@@ -133,15 +137,50 @@ Check that the directories are exported.  The NFS daemon detects changes to
 ```console
 $ showmount -e
 Exports list on localhost:
-/private/var/spool/postfix		127.0.0.1
-/data					127.0.0.1
+/                                   127.0.0.1
+/System/Volumes/Data                127.0.0.1
+/Volumes/data                       127.0.0.1
 ```
 
 If you are running macOS Sierra 10.12.4 or newer you will unfortunately need to
 [disable System Integrity
 Protection](https://www.howtogeek.com/230424/how-to-disable-system-integrity-protection-on-a-mac-and-why-you-shouldnt/)
 as Apple has restricted the ability to update the mDNS service which is
-required for DNS resolution inside build chroots.
+required for DNS resolution inside build chroots.  If this isn't possible for
+your situation, you have no choice but to hardcode every site you need to
+access in `/etc/hosts`.  You will also see the following warning when trying to
+create and remove sandboxes:
+
+```console
+/var/run/com.apple.mDNSResponder.plist: service already loaded
+```
+
+Create required directories, and fetch bootstrap tarballs and packages:
+
+```bash
+# Directories that store various pkgsrc artefacts
+mkdir -p /Volumes/data/{bulklog,distfiles,packages/Darwin,shadows}
+
+# Creating this directory avoids run-sandbox warnings, so is worth running
+# even if you will not be signing packages.
+mkdir -p /var/root/.gnupg
+
+# Fetch bootstrap tarballs
+rsync -av \
+    rsync://pkgsrc.joyent.com/pkgsrc-joyent/packages/Darwin/bootstrap-pbulk \
+    /Volumes/data/packages/Darwin/
+
+#
+# Fetch the appropriate tools packages for your system, currently either
+# 10.14 (Mojave) or 10.15 (Catalina).  Use the correct version, as there are
+# differences in the setups, as Catalina has forced us to make some changes.
+#
+macos=10.14	# Mojave
+macos=10.15	# Catalina
+rsync -av \
+    rsync://pkgsrc.joyent.com/pkgsrc-joyent/packages/Darwin/${macos} \
+    /Volumes/data/packages/Darwin/
+```
 
 <a name="os-setup-ubuntu-linux"/>
 
@@ -225,41 +264,48 @@ $ reboot
 Fetch both the [pkgsrc](https://github.com/joyent/pkgsrc) and
 [pkgbuild](https://github.com/joyent/pkgbuild) repositories.  If you are using
 the SmartOS pkgbuild image these repositories will have already been cloned, so
-you may just want to do a `git pull` instead.
+you only need to perform a `git pull` instead.
 
-The `/data` prefix is somewhat hardcoded at this point, though with some work
-you can use a different prefix if necessary.  This is however currently
-undocumented).
+The `/data` and `/Volumes/data` prefixes are somewhat hardcoded at this point,
+though with some work you can use a different prefix if necessary.  This is
+however currently undocumented).
 
-```console
-: For macOS/Linux
-$ mkdir -p /data
-$ cd /data
-$ git clone https://github.com/joyent/pkgsrc.git
-$ git clone https://github.com/joyent/pkgbuild.git
+On macOS and Linux you'll also want to add the `scripts` directory to `$PATH`,
+and on macOS you'll probably want to track our release branch.
 
-: For SmartOS
-$ (cd /data/pkgbuild; git pull)
-$ (cd /data/pkgsrc; git pull)
+On Linux:
+
+```bash
+mkdir -p /data
+cd /data
+git clone https://github.com/joyent/pkgsrc.git
+git clone https://github.com/joyent/pkgbuild.git
+
+PATH=$PATH:/data/pkgbuild/scripts
 ```
 
-Add the `pkgbuild/scripts` directory to your path.
+On macOS:
 
-```console
-: For macOS/Linux.  SmartOS 'pkgbuild' already has this by default.
-$ PATH=$PATH:/data/pkgbuild/scripts
+```bash
+cd /Volumes/data
+git clone https://github.com/joyent/pkgsrc.git
+git clone https://github.com/joyent/pkgbuild.git
+
+: Track the macOS release branch (recommended)
+cd /data/pkgsrc
+git checkout joyent/release/macos
+git submodule init
+git submodule update
+
+PATH=$PATH:/Volumes/data/pkgbuild/scripts
 ```
 
-For macOS you will want to track the `joyent/osx/trunk` branch, i.e.:
+On SmartOS pkgbuild:
 
-```console
-$ cd /data/pkgsrc
-$ git checkout joyent/osx/trunk
-$ git submodule init
-$ git submodule update
+```bash
+(cd /data/pkgbuild; git pull)
+(cd /data/pkgsrc; git pull)
 ```
-
-While for Linux you don't need to do anything and can use the default `trunk`.
 
 ## Fetch bootstrap and packages
 
@@ -314,11 +360,13 @@ directories under `/data/pkgbuild/conf`.
 Some examples:
 
 ```console
-run-sandbox trunk-x86_64        # Create a 64-bit SmartOS sandbox for trunk
-run-sandbox 2018Q4-x86_64       # Create a 64-bit SmartOS sandbox for 18.4.x
-run-sandbox 2018Q4-tools        # Create a GZ "tools" SmartOS sandbox for 18.4.x
-run-sandbox osx-trunk-x86_64    # Create a 64-bit macOS sandbox
-run-sandbox linux-trunk-i386    # Create a 32-bit Linux sandbox
+run-sandbox trunk-x86_64            # Create a trunk 64-bit SmartOS sandbox
+run-sandbox 2019Q4-x86_64           # Create a 19.4.x SmartOS sandbox
+run-sandbox 2018Q4-tools            # Create a 19.4.x GZ "tools" SmartOS sandbox
+run-sandbox macos14-trunk-x86_64    # Create a macOS sandbox for 10.14 Mojave
+run-sandbox macos15-trunk-x86_64    # Create a macOS sandbox for 10.15 Catalina
+run-sandbox el6-trunk-x86_64        # Create a CentOS/etc 6.x Linux sandbox
+run-sandbox el7-trunk-x86_64        # Create a CentOS/etc 7.x Linux sandbox
 ```
 
 Once you have successfully created a sandbox you can move onto [building
