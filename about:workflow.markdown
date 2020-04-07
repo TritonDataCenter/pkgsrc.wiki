@@ -16,6 +16,7 @@
     1. <a href="#pbulkmulti">pbulkmulti</a>
     1. <a href="#release">release</a>
 1. <a href="#new-release-branch">Creating A New Release Branch</a>
+1. <a href="#handling-forced-updates">Handling Forced Updates</a>
 1. <a href="#faq">FAQ</a>
     1. <a href="#faq-pkgpath">Find which repository a package came from</a>
 
@@ -375,6 +376,50 @@ then do so:
 ```bash
 $ git push -u origin joyent/release/${BRANCH}
 ```
+
+<a name="handling-forced-updates"/>
+
+## Handling Forced Updates
+
+Due to imperfections in the CVS to Git conversion, occasionally the Git
+repository is forcibly updated due to changes in the history which causes the
+SHA checksums to no longer match.  This is usually due to $NetBSD$ tag
+expansion or a manual edit to a commit message.
+
+We try hard to avoid these but sometimes things still go wrong, and when they
+do the trunk branch needs to be recreated.  We don't perform this procedure for
+quarterly branches, instead it's simpler just to cherry-pick any updates that
+are required.
+
+The procedure is mostly identical to above, but when selecting the commits to
+be applied the commands a slightly different.
+
+```bash
+for branch in ctf miscfix pbulk pbulkmulti; do
+
+	# Extract current patches
+	git format-patch -p --ignore-submodules --no-merges \
+	    -o ~/commits-${branch} \
+	    --all-match --author="@joyent.com" \
+	    joyent/feature/${branch}/trunk netbsd/trunk
+
+	# Reset current branch to new trunk
+	git checkout joyent/feature/${branch}/trunk
+	git reset --hard netbsd/trunk
+
+	# Apply patch set
+	git am --3way ~/commits-${branch}/*
+
+	# Force push new branch
+	git push -fu origin joyent/feature/${branch}/trunk
+
+	# Clean up commits directory.
+	rm -rf ~/commits-${branch}
+
+done
+```
+
+Then recreate the release branch and force push.
 
 <a name="faq"/>
 
