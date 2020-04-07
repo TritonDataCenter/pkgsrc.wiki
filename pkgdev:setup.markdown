@@ -115,7 +115,13 @@ Create an APFS volume called "data", ensuring that it is case-sensitive.  We
 try to avoid case-insensitive issues in pkgsrc but there's always a chance
 that something is missed, so this avoids potential problems.
 
-This should be mounted at `/Volumes/data`.
+```bash
+#
+# This is only an example, check your local disklist configuration for the
+# appropriate container to use, etc.
+#
+diskutil apfs addVolume disk1 "Case-sensitive APFS" data
+```
 
 In order to perform sandbox builds, a number of directories are loopback
 mounted over NFS.  This requires `/etc/exports` to be configured with the
