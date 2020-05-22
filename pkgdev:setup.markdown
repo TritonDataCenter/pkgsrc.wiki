@@ -96,20 +96,23 @@ uid=500
 gid=20
 comment="pbulk user"
 
-dscl . -create /users/$user RecordName $user
-dscl . -create /users/$user RecordType dsRecTypeNative:users
-dscl . -create /users/$user UniqueID $uid
-dscl . -create /users/$user PrimaryGroupID $gid
-dscl . -create /users/$user NFSHomeDirectory "/Users/$user"
-dscl . -create /users/$user UserShell "/bin/bash"
-dscl . -create /users/$user Comment "$comment"
-dscl . -delete /users/$user AuthenticationAuthority
-dscl . -create /users/$user Password '*'
-dscl . -create /users/$user IsHidden 1
+dscl . -create /users/${user} RecordName ${user}
+dscl . -create /users/${user} RecordType dsRecTypeNative:users
+dscl . -create /users/${user} UniqueID $uid
+dscl . -create /users/${user} PrimaryGroupID $gid
+dscl . -create /users/${user} NFSHomeDirectory "/Users/${user}"
+dscl . -create /users/${user} UserShell "/bin/bash"
+dscl . -create /users/${user} Comment "$comment"
+dscl . -delete /users/${user} AuthenticationAuthority
+dscl . -create /users/${user} Password '*'
 
-mkdir /Users/pbulk
-chown pbulk:staff /Users/pbulk
+mkdir /Users/${user}
+chown ${user}:staff /Users/${user}
 ```
+
+Then run `passwd pbulk` and set some random generated password.  In order to
+build certain SDL packages and any others that require a running Window Server
+during the build, it is necessary to enable automatic login for the pbulk user.
 
 Create an APFS volume called "data", ensuring that it is case-sensitive.  We
 try to avoid case-insensitive issues in pkgsrc but there's always a chance
