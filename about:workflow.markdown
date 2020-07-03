@@ -283,37 +283,19 @@ careful to verify what you're about to push.
 $ git branch -r | grep feature.*trunk
 
 $ for branch in each trunk feature branch that is still active; do
-  git checkout joyent/feature/${branch}/trunk
-  git pull -r origin trunk
-  git push -fv
-done
+    git checkout joyent/feature/${branch}/trunk
+    git pull -r origin trunk
+    git push -fv
+  done
 ```
 
-Create the quarterly branches, based on the trunk branches.  There's probably
-a simpler way to do this with git, but this is the method that's worked thus
-far.
+Create the quarterly branches, based on the trunk branches.
 
 ```bash
 $ for branch in each feature branch; do
-
-	# Extract current patches
-	git format-patch -p --ignore-submodules --no-merges \
-	    -o ~/commits-${branch} \
-	    --all-match --author="@joyent.com" \
-	    joyent/feature/${branch}/trunk ${sha1}
-
-	# Create new branch
-	git checkout -b joyent/feature/${branch}/${BRANCH} pkgsrc-${BRANCH}
-
-	# Apply patch set
-	git am --3way ~/commits-${branch}/*
-
-	# Push new branch
-	git push -u origin joyent/feature/${branch}/${BRANCH}
-
-	# Clean up commits directory.
-	rm -rf ~/commits-${branch}
-
+    git checkout -b joyent/feature/${branch}/${BRANCH} pkgsrc-${BRANCH}
+    git merge joyent/feature/${branch}/trunk
+    git push -u origin joyent/feature/${branch}/${BRANCH}
 done
 ```
 
