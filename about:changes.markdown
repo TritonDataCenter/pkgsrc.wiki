@@ -1,6 +1,9 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2020Q3">Changes in pkgsrc-2020Q3</a>
+1. <a href="#pkgsrc-2020Q2">Changes in pkgsrc-2020Q2</a>
+1. <a href="#pkgsrc-2020Q1">Changes in pkgsrc-2020Q1</a>
 1. <a href="#pkgsrc-2019Q4">Changes in pkgsrc-2019Q4</a>
 1. <a href="#pkgsrc-2019Q3">Changes in pkgsrc-2019Q3</a>
 1. <a href="#pkgsrc-2019Q2">Changes in pkgsrc-2019Q2</a>
@@ -38,6 +41,184 @@ release.
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2020Q3"/>
+
+## Changes in pkgsrc-2020Q3
+
+- Number of binary packages available:
+  + x86\_64: 19,500+
+  + tools: 800+
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + Blender 2.90.0 and 2.83.5 (LTS)
+  + FileZilla 3.50.0
+  + Firefox 68.12.0, 78.3.0 (as an ESR), 80.0.1
+  + Go 1.15.1
+  + gnuradio 3.8.1.0
+  + Inkscape 1.0.1
+  + LibreOffice 7.0.1.2
+  + matrix-synapse 1.20.1
+  + ncspot 0.2.2
+  + MAME 0.224
+  + Node.js 12.18.3, 14.10.1
+  + Perl 5.32.0
+  + PHP 7.2.33, 7.3.22, 7.4.10
+  + pkgin 20.8.0
+  + PostgreSQL 9.5.23, 9.6.19, 10.14, 11.9, 12.4
+  + PowerDNS 4.3.1
+  + Python 3.6.12, 3.7.9, 3.8.4
+  + Qt 5.15.1
+  + qutebrowser 1.13.1
+  + Rust 1.46.0
+  + SQLite 3.33.0
+  + Syncthing 1.8.0
+  + tor 0.4.4.5
+  + WebKitGTK 2.30.02
+  + nearly all perl packages are up to date
+  + many new Lua libraries
+  + 46 new R packages
+
+- Package removals include:
+  + xenkernel, xentools 4.2, 4.5, 4.6, 4.8
+
+- Infrastructure changes:
+  + The default version of Go is now 1.15.
+  + Many perl packages that were superfluous because their content is
+    included in perl itself have been removed.
+
+- Commit stats since 2020Q2:
+  + 241 packages added
+  + 115 packages removed
+  + 1,717 package updates (to 1,274 unique packages)
+  + 4,685 commits from 80 contributors
+
+<a name="pkgsrc-2020Q2"/>
+
+## Changes in pkgsrc-2020Q2
+
+- Number of binary packages available:
+  + x86\_64: 19,000+
+  + tools: 800
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + Blender 2.83
+  + Firefox 68.9.0, 77.0.1
+  + Go 1.13.11, 1.14.4
+  + LibreOffice 6.4.4.2
+  + LXQt-0.15.0
+  + MATE 1.24.1
+  + Mesa 20.0.6
+  + Mutt 1.14.5
+  + MySQL 5.7.30
+  + NeoMutt 20200619
+  + Nextcloud 19.0.0
+  + Node.js 10.21.0, 12.18.0, 14.4.0
+  + notqmail 1.0.8
+  + OpenJDK 1.11.0.7.10
+  + PHP 7.2.31, 7.3.19, 7.4.7
+  + pkgin 20.5.1
+  + pkglint 20.2.0
+  + postgis 3.0.1
+  + PostgreSQL 9.5.22, 9.6.18, 10.13, 11.8, 12.3
+  + PowerDNS 4.2.2, PowerDNS Recursor 4.3.1
+  + Python 2.7.18, 3.6.10, 3.7.7, 3.8.3
+  + qgis 3.10.7
+  + Ruby 2.7.1
+  + Ruby On Rails 6.0.3.2
+  + Rust 1.43.1/1.44.0
+  + SQLite 3.32.3
+  + Squid 4.12
+  + TeX Live 2020
+  + VLC 3.0.11
+  + WebKitGTK 2.28.2
+  + WeeChat 2.8
+  + Xfce 4.14.2
+
+- Package removals include:
+  + Many legacy GNOME2 packages
+  + MySQL 5.5
+  + OpenJDK 7
+  + PostgreSQL 9.4
+  + Ruby 2.4
+  + Squid 3
+
+- Infrastructure changes:
+  + Users can now select the type of rust compiler with RUST_TYPE.  This
+    defaults to "src" on most platforms for the traditional bootstrap
+    process.  For certain platform tiers, Rust publishes official binaries,
+    which can be selected with "bin" to avoid the lengthy bootstrap process.
+    This includes x86_64 Darwin, NetBSD, and Linux.
+  + gfortran is now always the default Fortran compiler instead of g95.  This
+    is expected to work better on newer CPU architectures and support a wider
+    range of software.
+
+- Commit stats since 2020Q1:
+  + 442 packages added
+  + 111 packages removed
+  + 2,847 package updates (to 2,148 unique packages)
+  + 6,801 commits from 80 contributors
+
+<a name="pkgsrc-2020Q1"/>
+
+## Changes in pkgsrc-2020Q1
+
+- Number of binary packages available:
+  + x86\_64: 19,000+
+  + tools: 850+
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + Blender 2.82a
+  + Firefox 68.6.0, 74.0
+  + Go 1.13.9, 1.14.1
+  + LibreOffice 6.4.1.2
+  + MATE 1.22.2
+  + Mesa 20.0.2
+  + Mono 6.8.0.105
+  + Mutt 1.13.4
+  + MySQL 5.6.47, 5.7.29
+  + NeoMutt 20200320
+  + Nextcloud 18.0.2
+  + Node.js 8.17.0, 10.19.0, 12.16.1, 13.11.0
+  + PHP 7.2.29, 7.3.16, 7.4.4
+  + pkgin 0.15.0
+  + pkglint 20.1.1
+  + PostgreSQL 9.4.26, 9.5.21, 9.6.17, 10.12, 11.7, 12.2
+  + Python 3.6.10, 3.7.7, 3.8.2
+  + Ruby 2.7.0
+  + Ruby On Rails 6.0.2.2
+  + Rust 1.42.0
+  + SQLite 3.31.1
+  + VLC 3.0.8
+  + WebKitGTK 2.28.0
+  + WeeChat 2.7.1
+  + Xfce 4.14.2
+
+- Package removals include:
+  + Go 1.11, 1.12
+  + Many legacy GNOME2 packages
+  + MySQL 5.1
+  + Ruby 2.2
+  + Ruby On Rails 4.2
+
+- Infrastructure changes:
+  + The default GCC is now 9.3.0.
+  + Overhaul Fortran selection, preferring gfortran where possible.
+  + Stricter checks for SUBST\_\*, and expanded tests and performance
+    improvements for portability checks.
+  + Support virtualsize ulimits.
+  + USE\_PKG\_ADMIN\_DIGEST enables SHA256 digests for file identification
+    rather than the $NetBSD$ CVS identifier.
+  + Improvements and updates to the Haskell infrastructure.
+
+- Commit stats since 2019Q4:
+  + 335 packages added
+  + 163 packages removed
+  + 2,323 package updates (to 1,762 unique packages)
+  + 6,506 commits from 73 contributors
 
 <a name="pkgsrc-2019Q4"/>
 
