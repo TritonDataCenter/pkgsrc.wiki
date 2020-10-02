@@ -63,6 +63,7 @@ enabled in our binary packages.
   + ncspot 0.2.2
   + MAME 0.224
   + Node.js 12.18.3, 14.10.1
+  + OpenJDK 11.0.9rc9, 12.0.2, 13.0.4, 14.0.2, 15.0.0rc24
   + Perl 5.32.0
   + PHP 7.2.33, 7.3.22, 7.4.10
   + pkgin 20.8.0
@@ -87,6 +88,9 @@ enabled in our binary packages.
   + The default version of Go is now 1.15.
   + Many perl packages that were superfluous because their content is
     included in perl itself have been removed.
+  + OpenJDK 12 through 15 packages are now available, and all support the
+    optional Shenandoah GC.  The OpenJDK 11 package has also been updated to
+    support it.
 
 - Commit stats since 2020Q2:
   + 241 packages added
