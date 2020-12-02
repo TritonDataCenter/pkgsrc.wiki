@@ -16,11 +16,9 @@ SmartOS zone to lookup and authenticate against an Active Directory service.
 Many thanks go to Faithlife Engineering.  This guide is based on their "Winbind
 in SmartOS" series here:
 
-<https://ops.faithlife.com/winbind-in-smartos-part-i-the-basics/>
-
-<https://ops.faithlife.com/winbind-in-smartos-part-ii-running-in-base-64/>
-
-<https://ops.faithlife.com/winbind-in-smartos-part-iii-polishing/>
+* <https://ops.faithlife.com/winbind-in-smartos-part-i-the-basics/>
+* <https://ops.faithlife.com/winbind-in-smartos-part-ii-running-in-base-64/>
+* <https://ops.faithlife.com/winbind-in-smartos-part-iii-polishing/>
 
 See their posts for more detailed information and further configuration, though
 note that with the new `samba-compat32` package there is no need for any of the
@@ -58,8 +56,8 @@ settings for your network.
 
 For this example network we're using the following settings:
 
-* Realm: EXAMPLE.JOYENT.COM
-* Workgroup: EXAMPLE
+* Realm: `EXAMPLE.JOYENT.COM`
+* Workgroup: `EXAMPLE`
 
 It is assumed that DNS has already been configured for KDC lookups.
 
