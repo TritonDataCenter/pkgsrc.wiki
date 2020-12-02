@@ -17,7 +17,9 @@ Many thanks go to Faithlife Engineering.  This guide is based on their "Winbind
 in SmartOS" series here:
 
 <https://ops.faithlife.com/winbind-in-smartos-part-i-the-basics/>
+
 <https://ops.faithlife.com/winbind-in-smartos-part-ii-running-in-base-64/>
+
 <https://ops.faithlife.com/winbind-in-smartos-part-iii-polishing/>
 
 See their posts for more detailed information and further configuration, though
