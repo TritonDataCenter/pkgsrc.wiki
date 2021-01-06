@@ -118,7 +118,7 @@ We have developed a number of patch sets that are not yet suitable for pushing
 upstream to pkgsrc.  In order to keep track of them they are separated into
 feature branches and then merged together to form our release branch.
 
-As of our 2019Q4 release it looks something like this:
+As of our 2020Q4 release it looks something like this:
 
 ```
 ┌──────────────────────────────────────┬───────────────────────────────────────┐
@@ -131,20 +131,19 @@ As of our 2019Q4 release it looks something like this:
 │     └────────────┬─────────────┘     │     └──────────────────────────┘      │
 │                  v                   │                                       │
 │     ┌──────────────────────────┐     │     ┌──────────────────────────┐      │
-│     │       pkgsrc-2019Q4      ├──────────>│      pkgsrc-2019Q4       │      │
+│     │       pkgsrc-2020Q4      ├──────────>│      pkgsrc-2020Q4       │      │
 │     └──────────────────────────┘     │     └────────────┬─────────────┘      │
 │                                      │                  v                    │
 │                                      │ ┌──────────────────────────────────┐  │
-│                                      │ │ joyent/feature/backports/2019Q4  │  │
-│                                      │ │ joyent/feature/ctf/2019Q4        │  │
-│                                      │ │ joyent/feature/miscfix/2019Q4    │  │
-│                                      │ │ joyent/feature/openssl111/2019Q4 │  │
-│                                      │ │ joyent/feature/pbulk/2019Q4      │  │
-│                                      │ │ joyent/feature/pbulkmulti/2019Q4 │  │
+│                                      │ │ joyent/feature/backports/2020Q4  │  │
+│                                      │ │ joyent/feature/ctf/2020Q4        │  │
+│                                      │ │ joyent/feature/miscfix/2020Q4    │  │
+│                                      │ │ joyent/feature/pbulk/2020Q4      │  │
+│                                      │ │ joyent/feature/pbulkmulti/2020Q4 │  │
 │                                      │ └────────────────┬─────────────────┘  │
 │                                      │                  v                    │
 │                                      │     ┌──────────────────────────┐      │
-│                                      │     │   joyent/release/2019Q4  │      │
+│                                      │     │   joyent/release/2020Q4  │      │
 │                                      │     └──────────────────────────┘      │
 └──────────────────────────────────────┴───────────────────────────────────────┘
 ```
@@ -184,13 +183,6 @@ Our CTF work that enables CTF debugging support in supported packages.
 
 A general dumping ground for changes that aren't big enough for their own
 branch.
-
-<a name="openssl111"/>
-
-### openssl111
-
-A temporary development branch for upgrading to OpenSSL 1.1.1, as support had
-not yet been merged into pkgsrc trunk in time for the 2019Q4 release.
 
 <a name="pbulk"/>
 
@@ -249,7 +241,7 @@ origin	git@github.com:joyent/pkgsrc-wip.git (push)
 Create our copy of the upstream tracking branch:
 
 ```bash
-$ BRANCH=2019Q4
+$ BRANCH=2020Q4
 $ cd pkgsrc
 $ git fetch netbsd
 $ git checkout -b pkgsrc-${BRANCH} netbsd/pkgsrc-${BRANCH}
