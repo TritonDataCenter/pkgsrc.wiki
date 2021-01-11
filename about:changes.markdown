@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2020Q4">Changes in pkgsrc-2020Q4</a>
 1. <a href="#pkgsrc-2020Q3">Changes in pkgsrc-2020Q3</a>
 1. <a href="#pkgsrc-2020Q2">Changes in pkgsrc-2020Q2</a>
 1. <a href="#pkgsrc-2020Q1">Changes in pkgsrc-2020Q1</a>
@@ -34,13 +35,68 @@
 ## Introduction
 
 With around 20,000 packages being constantly updated and changed, producing a
-full ChangeLog would be an exercise in futility and not very helpful.  So
-instead we try to summarise the most important changes in each quarterly
-release.
+full ChangeLog would not be practical or helpful.  So instead we try to
+summarise the most important changes in each quarterly release.
 
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2020Q4"/>
+
+## Changes in pkgsrc-2020Q4
+
+- Number of binary packages available:
+  + x86\_64: 21,500+
+  + tools: 700+
+
+- Notable new packages and updates (not all necessarily available as binary
+  packages) include:
+  + cmake 3.19.2
+  + collectd plugins (many)
+  + DeepState 0.1
+  + Firefox 78.6.0 (as an ESR), 84.0
+  + frr 7.5
+  + fvwm3 1.0.1
+  + gnome-shell 3.30.1
+  + Go 1.14.12, 1.15.3, 1.16beta1
+  + LibreOffice 7.0.3.1
+  + LXQt 0.16.0
+  + mpv-0.33.0
+  + Nextcloud 20.0.4
+  + nginx 1.18.0 and 1.19.6 (-devel)
+  + Node.js 12.20.1, 14.15.4
+  + ocaml 4.11.1
+  + openblas 0.3.7
+  + PHP 7.2.34, 7.3.25, 7.4.13
+  + PostGIS 3.1.0
+  + PostgreSQL 9.5.24, 9.6.20, 10.15, 11.10, 12.5, 13.1
+  + PostgreSQL-timescaledb 1.7.4
+  + pulseaudio 13.0
+  + Python 3.7.9, 3.8.6, 3.9.1
+  + qemu 5.1.0
+  + Qt 5.15.2
+  + Rust 1.49.0
+  + spotify-qt 2.12
+  + SQLite 3.34.0
+  + Syncthing 1.12.0
+  + Thunderbird 78.5.1
+  + tor 0.4.4.6
+  + Tor Browser 10.0.5
+  + vlc-3.0.11.1
+  + WebKitGTK 2.30.4
+
+- Package removals include:
+  + spidermonkey52
+
+- Infrastructure changes:
+  + The default version of Python was switched to 3.8.
+
+- Commit stats since 2020Q3:
+  + 216 packages added
+  + 21 packages removed
+  + 1,583 package updates (to 1,075 unique packages)
+  + 4,125 commits from 77 contributors
 
 <a name="pkgsrc-2020Q3"/>
 
