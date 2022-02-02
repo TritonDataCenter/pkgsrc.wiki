@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2021Q4">Changes in pkgsrc-2021Q4</a>
 1. <a href="#pkgsrc-2020Q4">Changes in pkgsrc-2020Q4</a>
 1. <a href="#pkgsrc-2020Q3">Changes in pkgsrc-2020Q3</a>
 1. <a href="#pkgsrc-2020Q2">Changes in pkgsrc-2020Q2</a>
@@ -34,13 +35,62 @@
 
 ## Introduction
 
-With around 20,000 packages being constantly updated and changed, producing a
+With over 20,000 packages being constantly updated and changed, producing a
 full ChangeLog would not be practical or helpful.  So instead we try to
 summarise the most important changes in each quarterly release.
 
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2021Q4"/>
+
+## Changes in pkgsrc-2021Q4
+
+- Number of binary packages available:
+  + x86\_64: ~24,000
+
+After the release of pkgsrc-2020Q4 we stopped producing our non-LTS quarterly
+releases that were only supported for 3 months, to instead focus on our yearly
+LTS releases.  As such, there are a huge number of changes in pkgsrc-2021Q4,
+and rather than list them all here, we simply link to each of the quarterly
+release announcements since 2020Q4:
+
+* pkgsrc-2021Q4: <https://mail-index.netbsd.org/netbsd-announce/2022/01/12/msg000332.html>
+* pkgsrc-2021Q3: <https://mail-index.netbsd.org/netbsd-announce/2021/09/28/msg000331.html>
+* pkgsrc-2021Q2: <https://mail-index.netbsd.org/netbsd-announce/2021/07/01/msg000328.html>
+* pkgsrc-2021Q1: <https://mail-index.netbsd.org/netbsd-announce/2021/03/29/msg000324.html>
+
+Major Joyent-specific infrastructure changes since 2020Q4:
+
+- The required platform has been bumped to 20210826.  Up until now our build
+  platform has been 20161222, which has ensured our packages will run pretty
+  much anywhere, but also means we are now missing out on many fixes and
+  improvements to illumos since then.  Building on 20210826 means we can use
+  a number of newer libc features (for example native support for stack
+  smashing protection instead of having to rely on GCC libraries), and we would
+  encourage users to keep their version of SmartOS up-to-date in any case to
+  ensure they are fully patched against recent exploits.
+
+- GCC 10.3.0 is now the default compiler.  Many thanks to the OmniOS folks who
+  continue to maintain the illumos patches for GCC, our package uses the source
+  code from their repository.
+
+- The following package version defaults have been updated (newer versions are
+  available to install in many cases, these are simply the default versions):
+
+  + MariaDB 10.6.5 (was MySQL 5.7.x)
+  + PostgreSQL 13.5 (was 12.x)
+  + PHP 7.4.27 (was 7.3.x)
+  + OpenJDK 11.0.10 (was 8.x)
+  + Python 3.9.9 (was 3.8.x)
+  + Ruby 2.7.5 (was 2.6.x)
+
+- Commit stats since 2020Q4:
+  + 984 packages added
+  + 307 packages removed
+  + 8,267 package updates (to 4,018 unique packages)
+  + 19,276 commits from 97 contributors
 
 <a name="pkgsrc-2020Q4"/>
 
