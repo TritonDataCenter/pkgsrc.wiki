@@ -14,9 +14,9 @@
 ## Introduction
 
 In order to get started with package development it is recommended that you use
-the [pkgbuild](https://github.com/joyent/pkgbuild) infrastructure.  This
-provides scripts and configuration files used by Joyent to produce the official
-binary packages, and helps to ensure your environment is similar.
+the [pkgbuild](https://github.com/TritonDataCenter/pkgbuild) infrastructure.
+This provides scripts and configuration files that we use to produce the
+official binary packages, and helps to ensure your environment is similar.
 
 <a name="os-setup"/>
 
@@ -175,7 +175,7 @@ mkdir -p /var/root/.gnupg
 
 # Fetch bootstrap tarballs
 rsync -av \
-    rsync://pkgsrc.joyent.com/pkgsrc-joyent/packages/Darwin/bootstrap-pbulk \
+    rsync://pkgsrc.smartos.org/pkgsrc/packages/Darwin/bootstrap-pbulk \
     /Volumes/data/packages/Darwin/
 
 #
@@ -187,7 +187,7 @@ mac_version=10.14	# Mojave
 mac_version=10.15	# Catalina
 
 rsync -av \
-    rsync://pkgsrc.joyent.com/pkgsrc-joyent/packages/Darwin/${mac_version} \
+    rsync://pkgsrc.smartos.org/pkgsrc/packages/Darwin/${mac_version} \
     /Volumes/data/packages/Darwin/
 ```
 
@@ -270,10 +270,10 @@ $ reboot
 
 ## Fetch repositories
 
-Fetch both the [pkgsrc](https://github.com/joyent/pkgsrc) and
-[pkgbuild](https://github.com/joyent/pkgbuild) repositories.  If you are using
-the SmartOS pkgbuild image these repositories will have already been cloned, so
-you only need to perform a `git pull` instead.
+Fetch both the [pkgsrc](https://github.com/TritonDataCenter/pkgsrc) and
+[pkgbuild](https://github.com/TritonDataCenter/pkgbuild) repositories.  If you
+are using the SmartOS pkgbuild image these repositories will have already been
+cloned, so you only need to perform a `git pull` instead.
 
 The `/data` and `/Volumes/data` prefixes are somewhat hardcoded at this point,
 though with some work you can use a different prefix if necessary.  This is
@@ -287,8 +287,8 @@ On Linux:
 ```bash
 mkdir -p /data
 cd /data
-git clone https://github.com/joyent/pkgsrc.git
-git clone https://github.com/joyent/pkgbuild.git
+git clone https://github.com/TritonDataCenter/pkgsrc.git
+git clone https://github.com/TritonDataCenter/pkgbuild.git
 
 PATH=$PATH:/data/pkgbuild/scripts
 ```
@@ -297,8 +297,8 @@ On macOS:
 
 ```bash
 cd /Volumes/data
-git clone https://github.com/joyent/pkgsrc.git
-git clone https://github.com/joyent/pkgbuild.git
+git clone https://github.com/TritonDataCenter/pkgsrc.git
+git clone https://github.com/TritonDataCenter/pkgbuild.git
 
 : Track the macOS release branch (recommended)
 cd /data/pkgsrc
@@ -331,12 +331,12 @@ $ cd /data/packages/SmartOS/bootstrap-pbulk
 
 : 2018Q4
 $ for bs in tools x86_64; do
->   curl -O https://pkgsrc.joyent.com/packages/SmartOS/bootstrap-pbulk/bootstrap-2018Q4-${bs}.tar.gz
+>   curl -O https://pkgsrc.smartos.org/packages/SmartOS/bootstrap-pbulk/bootstrap-2018Q4-${bs}.tar.gz
 > done
 
 : trunk
 $ for bs in tools x86_64; do
->   curl -O https://pkgsrc.joyent.com/packages/SmartOS/bootstrap-pbulk/bootstrap-trunk-${bs}.tar.gz
+>   curl -O https://pkgsrc.smartos.org/packages/SmartOS/bootstrap-pbulk/bootstrap-trunk-${bs}.tar.gz
 > done
 ```
 
@@ -346,7 +346,7 @@ For Darwin trunk:
 $ mkdir -p /data/packages/Darwin/bootstrap-pbulk
 $ cd /data/packages/Darwin/bootstrap-pbulk
 $ for bs in i386 pbulk32 pbulk64 x86_64; do
->   curl -O https://pkgsrc.joyent.com/packages/Darwin/bootstrap-pbulk/bootstrap-trunk-${bs}.tar.gz
+>   curl -O https://pkgsrc.smartos.org/packages/Darwin/bootstrap-pbulk/bootstrap-trunk-${bs}.tar.gz
 > done
 ```
 
@@ -360,8 +360,8 @@ to the most recent quarterly release.
 
 ## Create Sandbox
 
-The pkgbuild repository aims to recreate the same environment that produces the
-official Joyent binaries.  The `run-sandbox` script prepares a chroot
+The pkgbuild repository aims to recreate the same environment that produces our
+official binary package sets.  The `run-sandbox` script prepares a chroot
 environment with everything set up ready to build packages.  It takes a single
 argument which is the pkgbuild configuration to use, based on one of the
 directories under `pkgbuild/conf`.
@@ -390,6 +390,6 @@ run-sandbox el7-trunk-x86_64        # Create an Enterprise Linux 7.x sandbox
 ```
 
 Once you have successfully created a sandbox you can move onto [building
-packages](/joyent/pkgsrc/wiki/pkgdev:building), or choose one of the other
-links in the "Package Development" section of the sidebar at the top of this
-page.
+packages](/TritonDataCenter/pkgsrc/wiki/pkgdev:building), or choose one of the
+other links in the "Package Development" section of the sidebar at the top of
+this page.

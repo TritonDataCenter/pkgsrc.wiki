@@ -28,8 +28,8 @@ ideas and consult the [pkgsrc guide](https://www.netbsd.org/docs/pkgsrc/) for
 further details.
 
 This guide assumed that you have followed the
-[setup](/joyent/pkgsrc/wiki/pkgdev:setup) document and are logged into an
-appropriate `run-sandbox` session.
+[setup](/TritonDataCenter/pkgsrc/wiki/pkgdev:setup) document and are logged
+into an appropriate `run-sandbox` session.
 
 <a name="setup"/>
 
@@ -373,7 +373,7 @@ package integrated into pkgsrc.  There are a few options:
 
 * If it's somewhat niche just publish it up on GitHub or similar for people to
   use, in a similar way to what we do with
-  [pkgsrc-joyent](https://github.com/joyent/pkgsrc-joyent)
+  [pkgsrc-joyent](https://github.com/TritonDataCenter/pkgsrc-joyent)
 
 <a name="further-information"/>
 
@@ -388,5 +388,5 @@ for more in-depth information you should refer to the [pkgsrc
 guide](http://www.netbsd.org/docs/pkgsrc/).
 
 The best way is often just to look at other packages to see what they do and
-re-use useful bits you find.  With 17,000+ packages there is almost certainly
+re-use useful bits you find.  With 25,000+ packages there is almost certainly
 another package which does something similar to what you need!

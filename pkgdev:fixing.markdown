@@ -112,7 +112,7 @@ libraries:
 $ cd net/3proxy
 $ bmake
 ...
-gcc -opop3p -Wall -O2 -pthread  sockmap.o pop3p.o sockgetchar.o myalloc.o common.o  
+gcc -opop3p -Wall -O2 -pthread  sockmap.o pop3p.o sockgetchar.o myalloc.o common.o
 Undefined                       first referenced
  symbol                             in file
 bind                                pop3p.o
@@ -145,7 +145,7 @@ work area, which we can do using the `cdwrk` alias.
 
 ```console
 $ cdwrk
-$ ls -l Makefile.unix 
+$ ls -l Makefile.unix
 -rw-r--r-- 1 11001 10512 675 Apr 30  2005 Makefile.unix
 ```
 
@@ -379,5 +379,5 @@ pkgsrc provides a number of ways to fix up broken software:
 The important thing, after using any of these features, is to feed back your
 changes so that we can integrate them into pkgsrc and everyone can benefit.
 Probably the easiest way to do that is simply raise an issue against [our
-GitHub pkgsrc fork](https://github.com/joyent/pkgsrc/issues) so that we can
-commit the patch upstream.
+GitHub pkgsrc fork](https://github.com/TritonDataCenter/pkgsrc/issues) so that
+we can commit the patch upstream.

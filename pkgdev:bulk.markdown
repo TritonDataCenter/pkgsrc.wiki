@@ -31,7 +31,8 @@ up sandbox chroots automatically as part of the build process.
 ## Host Setup
 
 Ensure you have followed the necessary [setup
-instructions](/joyent/pkgsrc/wiki/pkgdev:setup) for your target OS first.
+instructions](/TritonDataCenter/pkgsrc/wiki/pkgdev:setup) for your target OS
+first.
 
 <a name="generate-ssh-key"/>
 
@@ -63,8 +64,7 @@ The first set of packages we need to build on macOS and Linux are the pbulk
 tools, and any software required to perform the main bulk builds.
 
 First checkout the `joyent/feature/pbulk/trunk` branch.  This contains some
-modifications to the pbulk code, for example to enable publishing to
-[Manta](https://www.joyent.com/manta).
+modifications to the pbulk code, for example to enable publishing to Manta.
 
 ```console
 $ cd /data/pkgsrc
@@ -148,11 +148,11 @@ report_from_name="pkgsrc bulk builds"
 report_recipients="pkgsrc-reports@example.com"
 build_chroots=8
 scan_chroots=8
-base_url=https://us-east.manta.joyent.com/pkgsrc/public/reports/Linux/trunk/x86_64
+base_url=https://us-central.manta.mnx.io/pkgsrc/public/reports/Linux/trunk/x86_64
 MANTA_USER="pkgsrc"
 MANTA_SUBUSER="linux"
 MANTA_KEY_ID="aa:bb:cc:dd:ee:ff:gg:00:11:22:33:44:55:66:77:88"
-MANTA_URL="https://us-east.manta.joyent.com"
+MANTA_URL="https://us-central.manta.mnx.io"
 MANTA_PATH="/usr/pbulk/bin:/data/manta/node_modules/.bin"
 report_manta_target="/pkgsrc/public/reports/Linux/trunk/x86_64"
 report_platform="Ubuntu Linux 16.10/x86_64"
@@ -237,7 +237,7 @@ will be the latest pkgsrc trunk from upstream.
 : branch and you may not need to do anything here.
 $ cd /data/pkgsrc
 
-: Build against a Joyent quarterly release..
+: Build against a quarterly release..
 $ git checkout -b joyent/release/2016Q4 origin/joyent/release/2016Q4
 
 : ..or fetch the latest pkgsrc trunk and build that

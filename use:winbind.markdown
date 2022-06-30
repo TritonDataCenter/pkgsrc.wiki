@@ -56,7 +56,7 @@ settings for your network.
 
 For this example network we're using the following settings:
 
-* Realm: `EXAMPLE.JOYENT.COM`
+* Realm: `EXAMPLE.SMARTOS.ORG`
 * Workgroup: `EXAMPLE`
 
 It is assumed that DNS has already been configured for KDC lookups.
@@ -65,24 +65,24 @@ Edit `/opt/local/etc/krb5.conf`:
 
 ```
 [libdefaults]
-        default_realm = EXAMPLE.JOYENT.COM
+        default_realm = EXAMPLE.SMARTOS.ORG
         dns_lookup_realm = false
         dns_lookup_kdc = true
 
 [realms]
-        EXAMPLE.JOYENT.COM = {
-                default_domain = example.joyent.com
+        EXAMPLE.SMARTOS.ORG = {
+                default_domain = example.smartos.org
         }
 
 [domain_realm]
-        pdc = EXAMPLE.JOYENT.COM
+        pdc = EXAMPLE.SMARTOS.ORG
 ```
 
 Now we can create a Kerberos ticket using `kinit` for a valid AD user:
 
 ```console
 $ kinit administrator
-Password for administrator@EXAMPLE.JOYENT.COM: 
+Password for administrator@EXAMPLE.SMARTOS.ORG:
 Warning: Your password will expire in 41 days on Wed Jan 13 10:20:32 2021
 $
 ```
@@ -92,10 +92,10 @@ You can verify the Kerberos ticket using `klist`:
 ```console
 $ klist
 Ticket cache: FILE:/tmp/krb5cc_0
-Default principal: administrator@EXAMPLE.JOYENT.COM
+Default principal: administrator@EXAMPLE.SMARTOS.ORG
 
 Valid starting     Expires            Service principal
-12/02/20 10:21:00  12/02/20 20:21:00  krbtgt/EXAMPLE.JOYENT.COM@EXAMPLE.JOYENT.COM
+12/02/20 10:21:00  12/02/20 20:21:00  krbtgt/EXAMPLE.SMARTOS.ORG@EXAMPLE.SMARTOS.ORG
         renew until 12/03/20 10:20:58
 ```
 
@@ -106,7 +106,7 @@ example:
 ```console
 $ net join -k
 Using short domain name -- EXAMPLE
-Joined 'TESTHOST' to dns domain 'example.joyent.com'
+Joined 'TESTHOST' to dns domain 'example.smartos.org'
 ```
 
 With the host joined to the domain, we can now start the `winbind` service:

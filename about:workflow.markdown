@@ -40,8 +40,9 @@ upstream repositories:
 
 ### pkgsrc
 
-This is the primary repository, located at <https://github.com/joyent/pkgsrc/>,
-and contains the majority of packages.  It is a downstream fork of the official
+This is the primary repository, located at
+<https://github.com/TritonDataCenter/pkgsrc/>, and contains the majority of
+packages.  It is a downstream fork of the official
 <https://github.com/netbsd/pkgsrc/> repository.
 
 <a name="pkgsrc-joyent"/>
@@ -49,16 +50,16 @@ and contains the majority of packages.  It is a downstream fork of the official
 ### pkgsrc-joyent
 
 This is a secondary repository, located at
-<https://github.com/joyent/pkgsrc-joyent/>.  This repository contains a number
-of packages that are not (yet) suitable for committing either to pkgsrc or
-pkgsrc-wip, mostly because they have Joyent-specific requirements.
+<https://github.com/TritonDataCenter/pkgsrc-joyent/>.  This repository contains
+a number of packages that are not (yet) suitable for committing either to
+pkgsrc or pkgsrc-wip, mostly because they have specific requirements.
 
 <a name="pkgsrc-wip"/>
 
 ### pkgsrc-wip
 
 This is another secondary repository, located at
-<https://github.com/joyent/pkgsrc-wip/>, and based on the pkgsrc-wip project.
+<https://github.com/TritonDataCenter/pkgsrc-wip/>, and based on the pkgsrc-wip project.
 This repository contains packages that are considered as not yet ready for
 inclusion into the main pkgsrc repository, but we find enough merit in some of
 them to include them in our package repositories.
@@ -108,7 +109,8 @@ repositories.
 
 1. Regular fossil-based full conversion from CVS to Git exported to GitHub
 2. Forked repository regularly updated from upstream
-3. Loose fork, updates from wip are merged into joyent/pkgsrc-wip manually
+3. Loose fork, updates from wip are merged into TritonDataCenter/pkgsrc-wip
+   manually
 
 <a name="branches"/>
 
@@ -217,8 +219,8 @@ First, ensure your pkgsrc git clone has the following remotes configured:
 $ cd pkgsrc; git remote -v
 netbsd	git@github.com:NetBSD/pkgsrc.git (fetch)
 netbsd	git@github.com:NetBSD/pkgsrc.git (push)
-origin	git@github.com:joyent/pkgsrc.git (fetch)
-origin	git@github.com:joyent/pkgsrc.git (push)
+origin	git@github.com:TritonDataCenter/pkgsrc.git (fetch)
+origin	git@github.com:TritonDataCenter/pkgsrc.git (push)
 ```
 
 And that the `joyent` and `wip` sub-directories are available with the
@@ -226,16 +228,16 @@ following remotes configured:
 
 ```bash
 $ cd pkgsrc/joyent; git remote -v
-origin	git://github.com/joyent/pkgsrc-joyent.git (fetch)
-origin	git@github.com:joyent/pkgsrc-joyent.git (push)
+origin	https://github.com/TritonDataCenter/pkgsrc-joyent.git (fetch)
+origin	git@github.com:TritonDataCenter/pkgsrc-joyent.git (push)
 ```
 
 ```bash
 $ cd pkgsrc/wip; git remote -v
 netbsd	git@github.com:NetBSD/pkgsrc-wip.git (fetch)
 netbsd	git@github.com:NetBSD/pkgsrc-wip.git (push)
-origin	git://github.com/joyent/pkgsrc-wip.git (fetch)
-origin	git@github.com:joyent/pkgsrc-wip.git (push)
+origin	https://github.com/TritonDataCenter/pkgsrc-wip.git (fetch)
+origin	git@github.com:TritonDataCenter/pkgsrc-wip.git (push)
 ```
 
 Create our copy of the upstream tracking branch:
@@ -337,8 +339,8 @@ $ (
 Add the submodules:
 
 ```bash
-$ git submodule add git://github.com/joyent/pkgsrc-joyent.git joyent
-$ git submodule add git://github.com/joyent/pkgsrc-wip.git wip
+$ git submodule add https://github.com/TritonDataCenter/pkgsrc-joyent.git joyent
+$ git submodule add https://github.com/TritonDataCenter/pkgsrc-wip.git wip
 $ git config -f .gitmodules submodule.wip.branch ${BRANCH}
 $ git add .gitmodules
 $ git commit -m "Add 'joyent' and 'wip' submodules."

@@ -13,17 +13,17 @@
 
 ## Introduction
 
-Our goal at [Joyent](http://www.joyent.com/) is that our binary packages
-fulfill all of our users' needs.  This isn't always possible, however - users
-may want packages we do not yet provide, or build with different options.
+Our goal is that our binary packages fulfill all of our users' needs.  This
+isn't always possible, however - users may want packages we do not yet provide,
+or build with different options.
 
 To satisfy those demands, it should instead be reasonably straight-forward for
 users to build their own packages, and this guide hopefully provides all the
 information for them to do just that.
 
 This guide assumed that you have followed the
-[setup](/joyent/pkgsrc/wiki/pkgdev:setup) document and are logged into an
-appropriate `run-sandbox` session.
+[setup](/TritonDataCenter/pkgsrc/wiki/pkgdev:setup) document and are logged
+into an appropriate `run-sandbox` session.
 
 <a name="navigating-pkgsrc"/>
 
@@ -292,9 +292,10 @@ Note that in newer releases `pkg_add` will by default reject any packages that
 are not PGP signed in order to increase security.  This is configured with the
 `VERIFIED_INSTALLATION` setting in `/opt/local/etc/pkg_install.conf`.  Your
 choices here are either to follow the document on setting up [signed
-packages](/joyent/pkgsrc/wiki/pkgdev:signing), modify `pkg_install.conf` and
-remove the `VERIFIED_INSTALLATION` setting, or temporarily avoid the
-configuration file completely.  You can achieve the latter with:
+packages](/TritonDataCenter/pkgsrc/wiki/pkgdev:signing), modify
+`pkg_install.conf` and remove the `VERIFIED_INSTALLATION` setting, or
+temporarily avoid the configuration file completely.  You can achieve the
+latter with:
 
 ```console
 $ pkg_add -C /dev/null /path/to/package.tgz

@@ -61,7 +61,7 @@ release announcements since 2020Q4:
 * pkgsrc-2021Q2: <https://mail-index.netbsd.org/netbsd-announce/2021/07/01/msg000328.html>
 * pkgsrc-2021Q1: <https://mail-index.netbsd.org/netbsd-announce/2021/03/29/msg000324.html>
 
-Major Joyent-specific infrastructure changes since 2020Q4:
+Major infrastructure changes since 2020Q4:
 
 - The required platform has been bumped to 20210826.  Up until now our build
   platform has been 20161222, which has ensured our packages will run pretty
@@ -466,7 +466,7 @@ particularly recommended, and as such a full set of changes is not listed.
 
 This release drops support for i386 and multiarch packages.  For more
 information please see
-[RFD 167](https://github.com/joyent/rfd/blob/master/rfd/0167/README.md)
+[RFD 167](https://github.com/TritonDataCenter/rfd/blob/master/rfd/0167/README.md)
 
 - Number of binary packages available:
   + x86\_64: 20,000+
@@ -841,8 +841,8 @@ marks the end of support for pkgsrc-2014Q4 and SmartOS 14.4.x images.
   + Add support to USE\_LANGUAGES for newer C++ standards.
   + Enhanced support for security features: SSP, FORTIFY, and RELRO.
   + The official GitHub mirror of pkgsrc CVS has been migrated to
-    https://github.com/NetBSD/pkgsrc, as a result the Joyent fork
-    at https://github.com/joyent/pkgsrc has had to be reinitialised.
+    https://github.com/NetBSD/pkgsrc, as a result our fork at
+    https://github.com/TritonDataCenter/pkgsrc had to be reinitialised.
 
 - Commit stats since 2017Q1:
   + 210 packages added
@@ -992,7 +992,7 @@ New LTS branch, supported until the release of pkgsrc-2019Q4.
 
 - Infrastructure changes:
   + The tools package set has the beginnings of
-    [RFD 42](https://github.com/joyent/rfd/tree/master/rfd/0042) support,
+    [RFD 42](https://github.com/TritonDataCenter/rfd/tree/master/rfd/0042) support,
     allowing packages to install without useradd failures in the SmartOS Global
     Zone.
   + The default OpenJDK has been switched back to OpenJDK 7 for 32-bit, due to
@@ -1125,7 +1125,7 @@ New LTS branch, supported until the release of pkgsrc-2018Q4.
 
 - Infrastructure changes:
   + Packages and bootstrap kits are now available over HTTPS from
-    <https://pkgsrc.joyent.com/>.
+    <https://pkgsrc.smartos.org/>.
   + pkgin on illumos has significantly reduced memory requirements (for more
     information see [this blog
     post](http://www.perkin.org.uk/posts/reducing-ram-usage-in-pkgin.html)).
@@ -1419,7 +1419,7 @@ $ ./app
 
 Thanks to initial work by [@postwait](http://twitter.com/postwait) there is now
 proper Zone support in libpcap, which has opened up the possibility to run a
-number of networking utilities in Joyent SmartMachines.
+number of networking utilities on SmartOS.
 
 Yes, this means you can finally run `tcpdump` instead of `snoop`.
 

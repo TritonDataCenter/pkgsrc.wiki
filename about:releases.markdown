@@ -18,7 +18,7 @@ This page describes the pkgsrc release process.
 
 A new pkgsrc branch is created every quarter using the `pkgsrc-YYYYQQ` naming
 scheme, with each `Q4` release designated as Long Term Support (LTS) and
-supported by Joyent for 3 years.  The approximate timeline is as follows:
+supported by MNX Cloud for 3 years.  The approximate timeline is as follows:
 
 | Date          | Branch          | LTS?                |
 |---------------|-----------------|---------------------|
@@ -125,8 +125,8 @@ NetBSD Foundation.  They will pullup security and bug fixes to the branch as
 requested by pkgsrc developers.  Once a new branch is cut, maintenance is
 stopped on the the existing branch and is moved instead onto the new branch.
 
-As Joyent customers are not often in a position to upgrade their zones every 3
-months, we introduced an LTS designation for each `Q4` release, which means
+As customers and users are not often in a position to upgrade their zones every
+3 months, we introduced an LTS designation for each `Q4` release, which means
 that we will continue to pullup security and bug fixes to that branch for 3
 years after its initial release.
 
