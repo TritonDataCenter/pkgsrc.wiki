@@ -7,6 +7,7 @@ About
 * [Releases / Versioning](/TritonDataCenter/pkgsrc/wiki/about:releases)
 * [Git Workflow](/TritonDataCenter/pkgsrc/wiki/about:workflow)
 * [Quarterly Release Changes](/TritonDataCenter/pkgsrc/wiki/about:changes)
+* [Repository Migrations](/TritonDataCenter/pkgsrc/wiki/about:migrations)
 
 Usage Guides
 * [DNS / DHCP](/TritonDataCenter/pkgsrc/wiki/use:dns-dhcp)
