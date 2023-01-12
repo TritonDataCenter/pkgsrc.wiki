@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2022Q4">Changes in pkgsrc-2022Q4</a>
 1. <a href="#pkgsrc-2021Q4">Changes in pkgsrc-2021Q4</a>
 1. <a href="#pkgsrc-2020Q4">Changes in pkgsrc-2020Q4</a>
 1. <a href="#pkgsrc-2020Q3">Changes in pkgsrc-2020Q3</a>
@@ -35,13 +36,143 @@
 
 ## Introduction
 
-With over 20,000 packages being constantly updated and changed, producing a
+With over 24,000 packages being constantly updated and changed, producing a
 full ChangeLog would not be practical or helpful.  So instead we try to
 summarise the most important changes in each quarterly release.
 
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2022Q4"/>
+
+## Changes in pkgsrc-2022Q4
+
+Number of binary packages available:
+
+* Standard package set: Over 24,000
+* SmartOS GZ tools set: Over 700
+
+Major infrastructure changes since 2021Q4:
+
+* GCC 12.2.0 is now the default compiler.  This brings in support for the
+  latest C and C++ standards, improved diagnostics, performance enhancements,
+  and native support for generating CTF debugging information, though we
+  continue to use the illumos CTF tools for this for the time being.
+
+* OpenJDK 17 LTS is now available, as well as the latest OpenJDK 11 LTS.  In
+  collaboration with Peter Tribble there is now an illumos openjdk repository
+  on GitHub, allowing us to keep our changes up-to-date with upstream releases.
+
+* Improvements to the CTF tools in illumos means many more binaries now include
+  CTF debugging information by default.  Compared to the 2021Q4 release with
+  13,200, there are now 26,500 binaries shipped with CTF enabled.
+
+* The Go compilers now default to GOOS=illumos, fixing builds of various
+  packages that were unable to use native illumos features such as `flock(3C)`.
+
+* Many performance improvements to the pkgsrc infrastructure, in many cases
+  reducing build time overhead by 50%.
+
+* Switch to using the native versions of awk and sed.
+
+* Default implementation version bumps for the following:
+
+  * Go 1.17 -> 1.19
+  * Lua 5.3 -> 5.4
+  * OpenJDK 11 -> 17
+  * PostgreSQL 13 -> 14
+  * Python 3.9 -> 3.10
+  * Ruby 2.7 -> 3.1
+
+While by no means exhaustive, and in no particular order, here is a selection
+of available packages.
+
+Databases:
+
+* CouchDB 3.2.2
+* InfluxDB 1.8.4, 2.6.1
+* MariaDB 10.4.20, 10.5.18, 10.6.11
+* MySQL 5.6.51, 5.7.40, 8.0.31
+* Percona 5.6.42, 5.7.39, 8.0.30
+* Percona Cluster 5.7.36, 8.0.29
+* PostgreSQL 10.23, 11.18, 12.13, 13.9, 14.6, 15.1
+* SQLite 2.8.17, 3.40.0
+
+Desktops:
+
+* Enlightenment16 1.0.27
+* Evilwm 1.4.2
+* KDE 4.14.38, 5.98.0, KDE gear 22.08.1
+* LXQt 1.2.0
+* Mate 1.26.0
+* X.org (apps 1.14.1.14, drivers 1.19.0, libs 1.12, server 21.1.6)
+* Xfce 4.16.0
+
+Languages:
+
+* Clang/LLVM 15.0.6
+* Erlang 21.3.6, 25.1.2
+* Ghc 7.10.3, 8.8.4, 8.10.4, 9.2.1
+* Go 1.18.9, 1.19.4
+* NodeJS 14.21.1, 16.18.1, 18.12.1, 19.2.0
+* Ocaml 4.14.0
+* OpenJDK 8u342, 11.0.17, 17.0.5
+* PHP 5.6.40, 7.4.33, 8.0.27, 8.1.14, 8.2.1
+* Perl 5.36.0
+* Python 2.7.18, 3.7.15, 3.8.16, 3.9.16, 3.10.9, 3.11.1
+* QT 4.8.7, 5.15.7, 6.4.1
+* R 4.2.0
+* Ruby 2.7.7, 3.0.5, 3.1.3
+* Rust 1.66.0
+
+Misc:
+
+* Emacs 25.3, 26.3, 27.2, 28.2
+* Ffmpeg 2.8.20, 3.4.11, 4.4.3, 5.1.2
+* Helix 22.12
+* Mutt 2.2.9
+* NextCloud 25.0.2
+* OpenSSL 1.1.1s
+* pkgin 22.10.0
+* Qemu 7.1.0
+* TeX Live 2022
+* Vim 9.0.0960
+* Vlc 3.0.17.4
+
+Networking:
+
+* Bind 9.16.35, 9.18.9
+* Caddy 2.6.2
+* DNSdist 1.7.2
+* Exim 4.96
+* Gitea 1.18.0
+* Grafana 9.2.5
+* HAproxy 2.7.0
+* ISC DHCP 4.4.3
+* Netatalk 2.2.6, 3.1.13
+* NSD 4.6.0
+* Nginx 1.22.1
+* Postfix 3.7.3
+* Prometheus 2.40.5
+* Rspamd 3.3
+* Samba 4.17.3
+* Tailscale 1.34.2
+* Unbound 1.17.0
+
+The individual release announcements for the 2022 pkgsrc branches can be found here:
+
+* pkgsrc-2022Q4: <http://mail-index.netbsd.org/netbsd-announce/2022/12/29/msg000346.html>
+* pkgsrc-2022Q3: <http://mail-index.netbsd.org/netbsd-announce/2022/09/29/msg000341.html>
+* pkgsrc-2022Q2: <http://mail-index.netbsd.org/netbsd-announce/2022/06/30/msg000339.html>
+* pkgsrc-2022Q1: <http://mail-index.netbsd.org/netbsd-announce/2022/03/30/msg000336.html>
+
+Commit stats since 2021Q4:
+
+* 973 packages added
+* 281 packages removed
+* 8,310 package updates (to 4,024 unique packages)
+* 19,810 commits from 99 contributors
 
 <a name="pkgsrc-2021Q4"/>
 
