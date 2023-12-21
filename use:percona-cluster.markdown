@@ -70,7 +70,8 @@ relevant settings, and will need to look like this:
 [mysqld]
 innodb_autoinc_lock_mode=2
 pxc_strict_mode=ENFORCING
-wsrep_provider=/opt/local/lib/mysql/plugin/libgalera_smm.so
+# older releases are at /opt/local/lib/mysql/plugin/libgalera_smm.so
+wsrep_provider=/opt/local/lib/libgalera_smm.so
 wsrep_sst_method=xtrabackup-v2
 
 #
