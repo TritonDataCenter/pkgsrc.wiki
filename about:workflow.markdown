@@ -254,7 +254,7 @@ Calculate the common ancestor commit between the branch and trunk, this will be
 our branch point:
 
 ```bash
-$ sha1=$(git rev-list --boundary pkgsrc-${BRANCH}..netbsd/trunk | awk '/^-/ {sub(/^-/, ""); print}')
+$ sha1=$(git rev-list --boundary netbsd/pkgsrc-${BRANCH}..netbsd/trunk | awk '/^-/ {sub(/^-/, ""); print}')
 $ git show ${sha1}
 ```
 
@@ -274,11 +274,11 @@ recent.  As we're rebasing, a force commit is required, so you may want to be
 careful to verify what you're about to push.
 
 ```bash
-$ git branch -r | grep feature.*trunk
+$ git branch -r | grep origin.feature.*trunk
 
 $ for branch in each trunk feature branch that is still active; do
-    git checkout joyent/feature/${branch}/trunk
-    git pull -r origin trunk
+    git checkout feature/${branch}/trunk
+    git pull -r netbsd $sha1
     git push -fv
   done
 ```
@@ -287,38 +287,39 @@ Create the quarterly branches, based on the trunk branches.
 
 ```bash
 $ for branch in each feature branch; do
-    git checkout -b joyent/feature/${branch}/${BRANCH} pkgsrc-${BRANCH}
-    git merge joyent/feature/${branch}/trunk
-    git push -u origin joyent/feature/${branch}/${BRANCH}
+    git checkout -b feature/${branch}/${BRANCH} netbsd/pkgsrc-${BRANCH}
+    git cherry-pick $(git rev-list --reverse $sha1..feature/${branch}/trunk)
+    git push -u origin feature/${branch}/${BRANCH}
 done
 ```
 
 If this is a quarterly release, create the backports branch:
 
 ```bash
-$ git checkout -b joyent/feature/backports/${BRANCH} pkgsrc-${BRANCH}
-$ git push -u origin joyent/feature/backports/${BRANCH}
+$ git checkout -b feature/backports/${BRANCH} netbsd/pkgsrc-${BRANCH}
+$ git push -u origin feature/backports/${BRANCH}
 ```
 
 Now we're ready to create the release branch:
 
 ```bash
-$ git checkout -b joyent/release/${BRANCH} pkgsrc-${BRANCH}
+$ git checkout -b release/${BRANCH} netbsd/pkgsrc-${BRANCH}
 ```
 
 Merge in the appropriate feature trees.  It's worth doing miscfix first as
 it's the largest.  There may be release-specific branches, e.g. openssl111.
 
 ```bash
-$ git merge joyent/feature/miscfix/${BRANCH}
-$ git merge joyent/feature/ctf/${BRANCH}
-$ git merge joyent/feature/pbulk/${BRANCH}
-$ git merge joyent/feature/pbulkmulti/${BRANCH}
+$ git merge feature/miscfix/${BRANCH}
+$ git merge feature/pbulk/${BRANCH}
+$ git merge feature/pbulkmulti/${BRANCH}
+$ git merge feature/vars/${BRANCH}
 ```
 
-Update joyent submodule:
+Update submodules:
 
 ```bash
+$ (cd extra; git pull)
 $ (cd joyent; git pull)
 ```
 
@@ -339,18 +340,19 @@ $ (
 Add the submodules:
 
 ```bash
+$ git submodule add https://github.com/TritonDataCenter/pkgsrc-extra.git extra
 $ git submodule add https://github.com/TritonDataCenter/pkgsrc-joyent.git joyent
 $ git submodule add https://github.com/TritonDataCenter/pkgsrc-wip.git wip
 $ git config -f .gitmodules submodule.wip.branch ${BRANCH}
 $ git add .gitmodules
-$ git commit -m "Add 'joyent' and 'wip' submodules."
+$ git commit -m "Add submodules."
 ```
 
 When you're ready to push (it's usually best to configure Jenkins etc first),
 then do so:
 
 ```bash
-$ git push -u origin joyent/release/${BRANCH}
+$ git push -u origin release/${BRANCH}
 ```
 
 <a name="handling-forced-updates"/>
