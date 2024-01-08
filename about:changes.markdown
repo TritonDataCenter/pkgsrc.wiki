@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2023Q4">Changes in pkgsrc-2023Q4</a>
 1. <a href="#pkgsrc-2022Q4">Changes in pkgsrc-2022Q4</a>
 1. <a href="#pkgsrc-2021Q4">Changes in pkgsrc-2021Q4</a>
 1. <a href="#pkgsrc-2020Q4">Changes in pkgsrc-2020Q4</a>
@@ -37,12 +38,88 @@
 ## Introduction
 
 With over 24,000 packages being constantly updated and changed, producing a
-full ChangeLog would not be practical or helpful.  So instead we try to
+full changelog would not be practical or helpful.  So instead we try to
 summarise the most important changes in each quarterly release.
 
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2023Q4"/>
+
+## Changes in pkgsrc-2023Q4
+
+Number of binary packages available:
+
+* Standard package set: Over 25,000
+* SmartOS GZ tools set: Over 750
+
+Major infrastructure changes since 2022Q4:
+
+* pkgin internals were completely overhauled, resulting in a huge number of bug
+  fixes, new features, and a performance improvement of 2,000x when running
+  "pkgin -n upgrade" on a test system with over 12,000 packages installed.
+
+* pkgin is also now statically linked against all pkgsrc libraries it requires,
+  helping to avoid potential upgrade issues.
+
+* GCC 13.2.0 is now the default compiler.  In addition to the usual upstream
+  improvements to performance, diagnostics, and language support, the pkgsrc
+  packages now use stricter link flags to improve build reproducibility.
+
+* Remove the dependency on gcc-libs in bootstrap packages that do not require
+  them.  This reduces the size of the bootstrap tarball and the "minimal" zone
+  image by over 50%.
+
+* Switch to the mozilla-rootcerts-openssl package.  This automatically updates
+  the set of certificates and the main ca-certificates.crt file whenever the
+  package is upgraded, avoiding users having to perform the update manually.
+
+* libfetch now has enhanced HTTPS certificate validation.
+
+* Stack smashing protection (SSP) is now enabled for bootstrap and core
+  packages.  Previously when using libssp from GCC we had to build any package
+  in the GCC bootstrap path without SSP to avoid circular dependencies.
+
+* While the build platform remains 20210826, the build sandboxes have been
+  updated with fixes for illumos#15304, ld(1) version 5.11-1.1788, and a change
+  to remove _CHAR_IS_SIGNED from int_types.h to fix various C++ packages.
+
+* Enhanced checks and fixes for indirect dependencies not being correctly
+  registered.  Under limited circumstances it was possible for users to install
+  a package that did not pull in all of its required dependencies, causing
+  runtime failures.
+
+* Switch to native strip(1) from GNU strip, fixing CTF userland argument types.
+  This greatly improves the experience debugging package binaries.
+
+* OpenSSL now tracks the 3.1 branch after 1.1 was EOL'd.
+
+* OpenJDK 21 LTS is now available, and 11 and 17 LTS have been updated to their
+  most recent versions.  OpenJDK 17 LTS remains the default.
+
+* Switch to the native libutempter.
+
+* Default implementation version bumps for the following:
+
+  * Go 1.19 -> 1.21
+  * PHP 7.4 -> 8.1
+  * Python 3.10 -> 3.11
+  * Ruby On Rails 5.2 -> 6.1
+
+The individual release announcements for the 2023 pkgsrc branches can be found here:
+
+* pkgsrc-2023Q4: <http://mail-index.netbsd.org/netbsd-announce/2024/01/01/msg000360.html>
+* pkgsrc-2023Q3: <http://mail-index.netbsd.org/netbsd-announce/2023/09/28/msg000357.html>
+* pkgsrc-2023Q2: <http://mail-index.netbsd.org/netbsd-announce/2023/06/28/msg000350.html>
+* pkgsrc-2023Q1: <http://mail-index.netbsd.org/netbsd-announce/2023/04/01/msg000347.html>
+
+Commit stats since 2022Q4:
+
+* 970 packages added
+* 441 packages removed
+* 9,836 package updates (to 4,372 unique packages)
+* 23,147 commits from 93 contributors
 
 <a name="pkgsrc-2022Q4"/>
 
