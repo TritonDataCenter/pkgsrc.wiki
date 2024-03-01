@@ -48,6 +48,7 @@ or any recent LTS:
 $ imgadm avail name=pkgbuild-trunk version=~2024
 UUID                                  NAME            VERSION   OS       TYPE          PUB
 7223b551-4106-46f0-9eb9-3ebe8369ce97  pkgbuild-trunk  20240116  smartos  zone-dataset  2024-01-16
+```
 
 Create a zone using the chosen image uuid, giving it plenty of RAM and quota if
 you are planning to build large packages.  For example:
