@@ -4,8 +4,6 @@
 1. <a href="#os-setup">OS setup</a>
     1. <a href="#os-setup-smartos">SmartOS / illumos</a>
     1. <a href="#os-setup-macos">macOS</a>
-    1. <a href="#os-setup-ubuntu-linux">Ubuntu Linux</a>
-    1. <a href="#os-setup-redhat-linux">RedHat Linux</a>
 1. <a href="#fetch-repositories">Fetch Repositories</a>
 1. <a href="#create-sandbox">Create Sandbox</a>
 
@@ -189,81 +187,6 @@ mac_version=10.15	# Catalina
 rsync -av \
     rsync://pkgsrc.smartos.org/pkgsrc/packages/Darwin/${mac_version} \
     /Volumes/data/packages/Darwin/
-```
-
-<a name="os-setup-ubuntu-linux"/>
-
-### Ubuntu Linux
-
-Perform a full upgrade.
-
-```console
-$ apt-get update
-$ apt-get dist-upgrade
-$ apt-get autoremove
-```
-
-Install required packages.  `git` is part of `build-essential` on 16.04 or later.
-
-```console
-$ apt-get install build-essential git mailutils postfix
-```
-
-If using the Joyent Ubuntu image rename the `/mnt` mount to provide `/data`.
-
-```console
-: Switch /mnt to /data if required
-$ sed -ie 's,/mnt,/data,' /etc/fstab
-```
-
-Create the pbulk user, used for unprivileged builds.
-
-```console
-$ useradd -U -m -s /bin/bash -c "pbulk user" pbulk
-```
-
-Set hostname if required
-
-```console
-$ vi /etc/hostname
-pkgsrc-pbulk.local
-
-$ reboot
-```
-
-<a name="os-setup-redhat-linux"/>
-
-### RedHat Linux
-
-Perform a full upgrade.
-
-```console
-$ yum update
-```
-
-Install required packages.
-
-```console
-$ yum install bzip2 ed gcc gcc-c++ git psmisc screen
-```
-
-Create the pbulk user, used for unprivileged builds.
-
-```console
-$ useradd -U -m -s /bin/bash -c "pbulk user" pbulk
-```
-
-Set hostname if required.
-
-```console
-: EL 6.x
-$ vi /etc/sysconfig/network
-HOSTNAME=pkgsrc-pbulk.local
-
-: EL 7.x
-$ hostnamectl set-hostname pkgsrc-pbulk.local
-
-$ reboot
 ```
 
 <a name="fetch-repositories"/>
