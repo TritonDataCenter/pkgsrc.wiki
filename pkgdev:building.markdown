@@ -13,17 +13,14 @@
 
 ## Introduction
 
-Our goal is that our binary packages fulfill all of our users' needs.  This
-isn't always possible, however - users may want packages we do not yet provide,
-or build with different options.
-
-To satisfy those demands, it should instead be reasonably straight-forward for
-users to build their own packages, and this guide hopefully provides all the
-information for them to do just that.
-
 This guide assumed that you have followed the
-[setup](/TritonDataCenter/pkgsrc/wiki/pkgdev:setup) document and are logged
-into an appropriate `run-sandbox` session.
+[setup](/TritonDataCenter/pkgsrc/wiki/pkgdev:setup) document and are set up
+ready at the top-level of your pkgsrc checkout.  If building on SmartOS you
+should be inside an appropriate `run-sandbox` session.
+
+Note that some paths will differ between OS and whether pkgbuild is being used
+or not.  If you are building on macOS then ignore any references to `/data`,
+paths will be relative to wherever you cloned pkgsrc to.
 
 <a name="navigating-pkgsrc"/>
 
@@ -37,7 +34,6 @@ it will show a couple of things that need to be covered.
 First, finding it.  Often the easiest way is with a simple glob:
 
 ```console
-$ cd /data/pkgsrc
 $ ls -d */*nmap*
 net/nmap
 ```
@@ -63,42 +59,23 @@ $ cd net/nmap
 
 ## Configuration Files
 
-There are three main configuration files to be aware of when building packages.
-
 The primary configuration file for building packages is `mk.conf`.  This file
 is stored relative to `PKG_SYSCONFDIR` which differs depending on the OS and
-package set, so to find the correct location for the sandbox you have created
-you can run (assuming you are in a package directory):
+package set, so to find the correct location for your system you can run
+(assuming you are in a package directory):
 
 ```console
 $ echo $(bmake show-var VARNAME=PKG_SYSCONFDIR)/mk.conf
 ```
 
-Changes made to this file will be lost upon exiting the sandbox, so it is
-useful for temporary changes which you do not wish to retain.
+It is recommended you do not make changes to this file.  If you are running
+inside a sandbox session then changes will be lost on exit, and if you are
+using a regular bootstrap kit you may lose changes on upgrades.
 
-This primary `mk.conf` then includes a secondary pkgbuild-specific `mk.conf`
-configuration file which contains the bulk of the configuration for the chosen
-pkgbuild.  This is stored in `/data/pkgbuild/conf/<pkgbuild>/mk.conf.  As this
-file is maintained in the `pkgbuild.git` repository it's best not to make
-changes to it.
-
-Finally, the pkgbuild `mk.conf` includes an optional `mk.conf.local` file
-located in the same directory, so if you wish to make permanent changes then
-they should go in this file.
-
-So, for example, with a 2016Q4-x86_64 package set you would have:
-
-```
-/opt/local/etc/mk.conf
-/data/pkgbuild/conf/2016Q4-x86_64/mk.conf
-/data/pkgbuild/conf/2016Q4-x86_64/mk.conf.local
-```
-
-The reason for having separate files is because the primary `mk.conf` is part
-of the bootstrap kit, and so cannot be easily edited.  By having per-pkgbuild
-configuration files we can make changes to the build easily via git without
-having to re-generate and distribute new bootstrap kits.
+For these reasons there is an optional include for a `mk.conf.local` file.  On
+macOS this is `/opt/pkg/etc/mk.conf.local`, and on SmartOS this will be in
+`/data/pkgbuild/conf/<config>/mk.conf.local` where config is your chosen
+sandbox session, e.g. `trunk-x86_64`.  Any changes should go in this file.
 
 <a name="package-options"/>
 
@@ -156,11 +133,11 @@ package build:
   source tarball and any package patches.
 
 ```
-=> Bootstrap dependency digest>=20010302: NOT found
+=> Bootstrap dependency digest>=20211023: NOT found
 => Verifying bin-install for ../../pkgtools/digest
-===> Binary install for digest>=20010302
-=> Installing digest>=20010302 from /data/packages/SmartOS/2016Q4/x86_64/All;http://0.0.0.0:8080/packages/SmartOS/2016Q4/x86_64//All
-digest-20160304 successfully installed.
+===> Binary install for digest>=20211023
+=> Installing digest>=20211023 from /data/packages/SmartOS/trunk/x86_64/All;http://0.0.0.0:8080/packages/SmartOS/trunk/x86_64//All
+digest-20220214 successfully installed.
 ...
 ```
 
@@ -186,7 +163,7 @@ digest-20160304 successfully installed.
 => Tool dependency libtool-base>=2.4.2nb9: NOT found
 => Verifying bin-install for ../../devel/libtool-base
 ===> Binary install for libtool-base>=2.4.2nb9
-=> Installing libtool-base>=2.4.2nb9 from /data/packages/SmartOS/2016Q4/x86_64/All;http://0.0.0.0:8080/packages/SmartOS/2016Q4/x86_64//All
+=> Installing libtool-base>=2.4.2nb9 from /data/packages/SmartOS/trunk/x86_64/All;http://0.0.0.0:8080/packages/SmartOS/trunk/x86_64//All
 libtool-base-2.4.2nb13 successfully installed.
 ```
 
@@ -277,15 +254,15 @@ stored there.
 
 ```console
 $ bmake package
-=> Bootstrap dependency digest>=20010302: found digest-20160304
+=> Bootstrap dependency digest>=20211023: found digest-20220214
 ===> Building binary package for nmap-7.40
-=> Creating binary package /data/packages/SmartOS/2016Q4/x86_64/All/nmap-7.40.tgz
+=> Creating binary package /data/packages/SmartOS/trunk/x86_64/All/nmap-7.40.tgz
 ```
 
 You can now install the package outside of the sandbox using:
 
 ```console
-$ pkg_add /data/packages/SmartOS/2016Q4/x86_64/All/nmap-7.40.tgz
+$ pkg_add /data/packages/SmartOS/trunk/x86_64/All/nmap-7.40.tgz
 ```
 
 Note that in newer releases `pkg_add` will by default reject any packages that
@@ -305,8 +282,8 @@ $ pkg_add -C /dev/null /path/to/package.tgz
 
 ## Cleanup
 
-The quickest way to clean up is to simply exit the sandbox.  This will destroy
-any non-shared directories and remove the sandbox completely.
+On SmartOS the quickest way to clean up is to simply exit the sandbox.  This
+will destroy any non-shared directories and remove the sandbox completely.
 
 If you prefer to just clean up the build artefacts, for example if you are
 using the sandbox to build more packages but do not have a lot of space, you
