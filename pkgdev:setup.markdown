@@ -130,9 +130,9 @@ directories under `pkgbuild/conf`.
 Some examples:
 
 ```console
-$ run-sandbox trunk-x86_64  # Create a trunk 64-bit sandbox
-$ run-sandbox 2023-x86_64   # Create a 23.4.x sandbox
-$ run-sandbox 2023-tools    # Create a 23.4.x GZ "tools" sandbox
+$ run-sandbox trunk-x86_64    # Create a trunk sandbox
+$ run-sandbox 2023Q4-x86_64   # Create a 23.4.x sandbox
+$ run-sandbox 2023Q4-tools    # Create a 23.4.x GZ "tools" sandbox
 ```
 
 On macOS there used to be instructions for creating a sandbox, but the amount
