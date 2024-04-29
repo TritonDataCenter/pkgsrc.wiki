@@ -373,23 +373,23 @@ The procedure is mostly identical to above, but when selecting the commits to
 be applied the commands a slightly different.
 
 ```bash
-for branch in ctf miscfix pbulk pbulkmulti; do
+for branch in macos miscfix pbulk pbulkmulti performance; do
 
 	# Extract current patches
 	git format-patch -p --ignore-submodules --no-merges \
-	    -o ~/commits-${branch} \
-	    --all-match --author="@joyent.com" \
-	    joyent/feature/${branch}/trunk netbsd/trunk
+	    -o ~/commits-${branch} --perl-regexp \
+        --author='^((?!.*(@pkgsrc.org|srcmastr)).*)$' \
+	    feature/${branch}/trunk netbsd/trunk
 
 	# Reset current branch to new trunk
-	git checkout joyent/feature/${branch}/trunk
+	git checkout feature/${branch}/trunk
 	git reset --hard netbsd/trunk
 
 	# Apply patch set
 	git am --3way ~/commits-${branch}/*
 
 	# Force push new branch
-	git push -fu origin joyent/feature/${branch}/trunk
+	git push -fu origin feature/${branch}/trunk
 
 	# Clean up commits directory.
 	rm -rf ~/commits-${branch}
