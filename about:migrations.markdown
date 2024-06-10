@@ -11,8 +11,14 @@
 ## Introduction
 
 The package repositories switched away from being hosted by Joyent in mid-2022,
-and are now hosted on [pkgsrc.smartos.org](https://pkgsrc.smartos.org/).  This
-document explains how you can either upgrade or reinstall each instance.
+and are now hosted on [pkgsrc.smartos.org](https://pkgsrc.smartos.org/).
+
+In general the way to update is to visit <https://pkgsrc.smartos.org/> and
+follow the upgrade instructions for your OS, or simply provision a new instance
+based on a recent release.
+
+This document provides a bit more background information and some instructions
+for updating manually if you prefer.
 
 <a name="repository-information"/>
 
