@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2024Q4">Changes in pkgsrc-2024Q4</a>
 1. <a href="#pkgsrc-2023Q4">Changes in pkgsrc-2023Q4</a>
 1. <a href="#pkgsrc-2022Q4">Changes in pkgsrc-2022Q4</a>
 1. <a href="#pkgsrc-2021Q4">Changes in pkgsrc-2021Q4</a>
@@ -37,13 +38,57 @@
 
 ## Introduction
 
-With over 24,000 packages being constantly updated and changed, producing a
+With over 25,000 packages being constantly updated and changed, producing a
 full changelog would not be practical or helpful.  So instead we try to
 summarise the most important changes in each quarterly release.
 
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2024Q4"/>
+
+## Changes in pkgsrc-2024Q4
+
+Number of binary packages available:
+
+* Standard package set: Over 25,000
+* SmartOS GZ tools set: Over 800
+
+Commit stats since 2023Q4:
+
+* 22,685 commits from 93 contributors
+* 649 packages added
+* 295 packages removed
+* 10,776 package updates (to 4,535 unique packages)
+
+Major infrastructure changes since 2023Q4:
+
+* GCC upgraded to 13.3.0.  While GCC 14.2.0 is now available in the
+  repository, the default remains the GCC 13 series due to significant
+  changes in GCC 14 that cause widespread breakage.  It is not recommended
+  that users use GCC 14, but it is provided so that application developers
+  can test their software against the new defaults.  See the GCC 14 porting
+  page at <https://gcc.gnu.org/gcc-14/porting_to.html> for more information.
+
+* [mktool](https://github.com/jperkin/mktool) was developed to significantly
+  improve performance when building packages from source.  A number of pkgsrc
+  targets are now anywhere between 5x and 500x faster.
+
+* Default implementation version bumps for the following:
+
+  * Go 1.21 -> 1.23
+  * MariaDB 10.6 -> 10.11
+  * PHP 8.1 -> 8.2
+  * Python 3.11 -> 3.12
+  * Ruby 3.1 -> 3.2
+
+The individual release announcements for the 2024 pkgsrc branches can be found here:
+
+* pkgsrc-2024Q4: <https://mail-index.netbsd.org/pkgsrc-users/2025/01/03/msg040778.html>
+* pkgsrc-2024Q3: <https://mail-index.netbsd.org/pkgsrc-users/2024/09/30/msg040317.html>
+* pkgsrc-2024Q2: <https://mail-index.netbsd.org/pkgsrc-users/2024/06/30/msg039829.html>
+* pkgsrc-2024Q1: <https://mail-index.netbsd.org/pkgsrc-users/2024/04/04/msg039294.html>
 
 <a name="pkgsrc-2023Q4"/>
 
