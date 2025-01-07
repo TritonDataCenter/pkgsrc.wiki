@@ -5,7 +5,7 @@
 
 About
 * [Releases / Versioning](/TritonDataCenter/pkgsrc/wiki/about:releases)
-* [Upgrading Instances](/TritonDataCenter/pkgsrc/wiki/about:upgrading)
+* [Upgrading Instances](/TritonDataCenter/pkgsrc/wiki/about:upgrades)
 * [Git Workflow](/TritonDataCenter/pkgsrc/wiki/about:workflow)
 * [Quarterly Release Changes](/TritonDataCenter/pkgsrc/wiki/about:changes)
 * [Repository Migrations](/TritonDataCenter/pkgsrc/wiki/about:migrations)
