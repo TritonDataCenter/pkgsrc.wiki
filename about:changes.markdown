@@ -1,6 +1,7 @@
 ## Contents
 
 1. <a href="#introduction">Introduction</a>
+1. <a href="#pkgsrc-2025Q4">Changes in pkgsrc-2025Q4</a>
 1. <a href="#pkgsrc-2024Q4">Changes in pkgsrc-2024Q4</a>
 1. <a href="#pkgsrc-2023Q4">Changes in pkgsrc-2023Q4</a>
 1. <a href="#pkgsrc-2022Q4">Changes in pkgsrc-2022Q4</a>
@@ -45,6 +46,61 @@ summarise the most important changes in each quarterly release.
 While this page is primarily for the illumos quarterly package sets, the
 changes listed may be generic to pkgsrc and may not be available on illumos or
 enabled in our binary packages.
+
+<a name="pkgsrc-2025Q4"/>
+
+## Changes in pkgsrc-2025Q4
+
+Number of binary packages available:
+
+* Standard package set: Over 25,000
+* SmartOS GZ tools set: Over 800
+
+Commit stats since 2024Q4:
+
+* 22,476 commits from 90 contributors
+* 593 packages added
+* 269 packages removed
+* 9,991 package updates (to 4,253 unique packages)
+
+Major infrastructure changes since 2024Q4:
+
+* PHP now allows multiple versions to be installed concurrently.  As a result,
+  the default configuration file has moved from `/opt/local/etc/php.ini` to
+  e.g. '/opt/local/etc/php/8.3/php.ini`, depending on which version you have
+  installed.  pkgin will not migrate configuration files automatically, you
+  will need to do this yourself.
+
+* Significantly improved handling for SUPERSEDES and CONFLICTS in pkgin,
+  which now handles complex upgrades correctly.
+
+* pkgin also now upgrades itself and the pkg\_install tools first if they have
+  an upgrade available, ensuring the latest versions are used to handle any
+  complex updates.
+
+* Primary compiler updated to GCC 13.4.0.  GCC 14.x and newer continue to prove
+  problematic with their stricter -Werrors, and while we have switched our daily
+  builds to 14.3.0, they continue to show new failures even in recently released
+  versions of critical software such as ncurses.  We will continue to monitor
+  progress and upgrade only when it is sensible to do so.
+
+* Default implementation version bumps for the following multi-version
+  offerings:
+
+  * Go 1.23 -> 1.25
+  * MariaDB 10.11 -> 11.4
+  * PHP 8.2 -> 8.3
+  * PostgreSQL 14 -> 16
+  * Python 3.12 -> 3.13
+  * Ruby On Rails 6.1 -> 7.2
+  * Ruby Redmine 5.1 -> 6.0
+
+The individual release announcements for the 2025 pkgsrc branches can be found here:
+
+* pkgsrc-2025Q4: <https://mail-index.netbsd.org/netbsd-announce/2025/12/20/msg000388.html>
+* pkgsrc-2025Q3: <https://mail-index.netbsd.org/netbsd-announce/2025/09/25/msg000387.html>
+* pkgsrc-2025Q2: <https://mail-index.netbsd.org/netbsd-announce/2025/07/05/msg000386.html>
+* pkgsrc-2025Q1: <https://mail-index.netbsd.org/netbsd-announce/2025/03/31/msg000380.html>
 
 <a name="pkgsrc-2024Q4"/>
 
