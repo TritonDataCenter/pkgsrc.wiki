@@ -67,7 +67,7 @@ Major infrastructure changes since 2024Q4:
 
 * PHP now allows multiple versions to be installed concurrently.  As a result,
   the default configuration file has moved from `/opt/local/etc/php.ini` to
-  e.g. '/opt/local/etc/php/8.3/php.ini`, depending on which version you have
+  e.g. `/opt/local/etc/php/8.3/php.ini`, depending on which version you have
   installed.  pkgin will not migrate configuration files automatically, you
   will need to do this yourself.
 
@@ -79,10 +79,10 @@ Major infrastructure changes since 2024Q4:
   complex updates.
 
 * Primary compiler updated to GCC 13.4.0.  GCC 14.x and newer continue to prove
-  problematic with their stricter -Werrors, and while we have switched our daily
-  builds to 14.3.0, they continue to show new failures even in recently released
-  versions of critical software such as ncurses.  We will continue to monitor
-  progress and upgrade only when it is sensible to do so.
+  problematic with their stricter `-Werror`s, and while we have switched our
+  daily builds to 14.3.0, they continue to show new failures even in recently
+  released versions of critical software such as ncurses.  We will continue to
+  monitor progress and upgrade only when it is sensible to do so.
 
 * Default implementation version bumps for the following multi-version
   offerings:
